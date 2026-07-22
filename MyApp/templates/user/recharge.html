@@ -1,0 +1,269 @@
+<div x-data="{ method: '{% if global_settings.global_bank_name and global_settings.global_bank_account_name and global_settings.global_bank_iban %}bank_transfer{% elif profile.recharge_qr or global_settings.global_recharge_qr %}qr{% else %}bank_transfer{% endif %}' }"
+     class="px-4 py-4 min-h-[calc(100vh-120px)] animate-in fade-in duration-500 pt-6 bg-[#f7f8fa]">
+
+    <a href="javascript:history.back()" class="flex items-center gap-2 text-slate-400 mb-6 active:opacity-50 transition-colors px-1">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m12 19-7-7 7-7M19 12H5"></path></svg>
+        <span class="text-xs font-bold uppercase tracking-tight">{% if lang == 'en' %}Back{% else %}Geri{% endif %}</span>
+    </a>
+
+    <div class="mb-5">
+        <h1 class="text-xl font-black text-slate-900">{% if lang == 'en' %}Add funds{% else %}Balansı artırın{% endif %}</h1>
+        <p class="mt-1 text-xs font-medium text-slate-400">{% if lang == 'en' %}Choose a secure payment method{% else %}Təhlükəsiz ödəniş üsulunu seçin{% endif %}</p>
+    </div>
+
+    <div class="grid grid-cols-2 gap-3 mb-5">
+        {% if global_settings.global_bank_name and global_settings.global_bank_account_name and global_settings.global_bank_iban %}
+        <button type="button" @click="method = 'bank_transfer'"
+                :class="method === 'bank_transfer' ? 'border-orange-400 bg-orange-50 ring-2 ring-orange-100' : 'border-slate-200 bg-white'"
+                class="rounded-2xl border p-4 text-left transition-all">
+            <div class="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-slate-900 text-white">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 10 9-7 9 7"/><path d="M5 10v9M9 10v9M15 10v9M19 10v9M3 21h18"/></svg>
+            </div>
+            <p class="text-xs font-black text-slate-900">{% if lang == 'en' %}Bank transfer{% else %}Bank köçürməsi{% endif %}</p>
+            <p class="mt-1 text-[9px] font-bold text-slate-400">{% if lang == 'en' %}Transfer using IBAN{% else %}IBAN ilə köçürmə{% endif %}</p>
+        </button>
+        {% endif %}
+
+        {% if profile.recharge_qr or global_settings.global_recharge_qr %}
+        <button type="button" @click="method = 'qr'"
+                :class="method === 'qr' ? 'border-orange-400 bg-orange-50 ring-2 ring-orange-100' : 'border-slate-200 bg-white'"
+                class="rounded-2xl border p-4 text-left transition-all">
+            <div class="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-slate-900 text-white">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM18 18h3v3h-3zM18 14h3"/></svg>
+            </div>
+            <p class="text-xs font-black text-slate-900">AniPay / QR</p>
+            <p class="mt-1 text-[9px] font-bold text-slate-400">{% if lang == 'en' %}Scan with your bank app{% else %}Bank tətbiqi ilə skan edin{% endif %}</p>
+        </button>
+        {% endif %}
+    </div>
+
+    {% if not global_settings.global_bank_name and not profile.recharge_qr and not global_settings.global_recharge_qr %}
+    <div class="mb-5 rounded-2xl border border-amber-200 bg-amber-50 p-4 text-xs font-bold text-amber-700">
+        {% if lang == 'en' %}Payment methods are being configured. Please contact support.{% else %}Ödəniş üsulları hazırlanır. Dəstək xidməti ilə əlaqə saxlayın.{% endif %}
+    </div>
+    {% endif %}
+
+    <div x-show="method === 'bank_transfer'" x-cloak class="mb-5 overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm">
+        <div class="border-b border-slate-100 bg-slate-50 px-5 py-4">
+            <p class="text-[9px] font-black uppercase tracking-[0.2em] text-slate-400">{% if lang == 'en' %}Recipient bank details{% else %}Alıcının bank məlumatları{% endif %}</p>
+        </div>
+        <div class="divide-y divide-slate-100 px-5">
+            <div class="flex items-center justify-between py-4"><div><p class="text-[9px] font-bold text-slate-400">{% if lang == 'en' %}Bank{% else %}Bank{% endif %}</p><p class="mt-1 text-sm font-black text-slate-800">{{ global_settings.global_bank_name|default:'—' }}</p></div><button type="button" onclick="copyToClipboard('{{ global_settings.global_bank_name|escapejs }}')" class="copy-button">{% if lang == 'en' %}Copy{% else %}Kopyala{% endif %}</button></div>
+            <div class="flex items-center justify-between py-4"><div><p class="text-[9px] font-bold text-slate-400">{% if lang == 'en' %}Account holder{% else %}Hesab sahibi{% endif %}</p><p class="mt-1 text-sm font-black text-slate-800">{{ global_settings.global_bank_account_name|default:'—' }}</p></div><button type="button" onclick="copyToClipboard('{{ global_settings.global_bank_account_name|escapejs }}')" class="copy-button">{% if lang == 'en' %}Copy{% else %}Kopyala{% endif %}</button></div>
+            <div class="flex items-center justify-between py-4"><div class="min-w-0 pr-3"><p class="text-[9px] font-bold text-slate-400">IBAN / {% if lang == 'en' %}Account number{% else %}Hesab nömrəsi{% endif %}</p><p class="mt-1 break-all font-mono text-sm font-black text-slate-800">{{ global_settings.global_bank_iban|default:'—' }}</p></div><button type="button" onclick="copyToClipboard('{{ global_settings.global_bank_iban|escapejs }}')" class="copy-button shrink-0">{% if lang == 'en' %}Copy{% else %}Kopyala{% endif %}</button></div>
+        </div>
+    </div>
+
+    <div x-show="method === 'qr'" x-cloak class="mb-5 rounded-3xl border border-slate-200 bg-white p-6 text-center shadow-sm">
+        <p class="mb-4 text-[9px] font-black uppercase tracking-[0.2em] text-slate-400">{% if lang == 'en' %}Scan to pay{% else %}Ödəniş üçün skan edin{% endif %}</p>
+        {% if profile.recharge_qr %}
+            <img onclick="openQR()" src="{{ profile.recharge_qr.url }}" class="mx-auto h-44 w-44 cursor-pointer rounded-2xl border border-slate-100 bg-white object-contain p-2 shadow-md">
+        {% elif global_settings.global_recharge_qr %}
+            <img onclick="openQR()" src="{{ global_settings.global_recharge_qr.url }}" class="mx-auto h-44 w-44 cursor-pointer rounded-2xl border border-slate-100 bg-white object-contain p-2 shadow-md">
+        {% endif %}
+        <p class="mt-4 text-xs font-black text-slate-800">{% if profile.recharge_receiver_name %}{{ profile.recharge_receiver_name }}{% else %}{{ global_settings.global_recharge_receiver_name }}{% endif %}</p>
+        <p class="mt-1 text-[9px] font-bold text-slate-400">{% if lang == 'en' %}Tap QR to enlarge{% else %}Böyütmək üçün QR-a toxunun{% endif %}</p>
+    </div>
+
+    <form id="rechargeForm" action="{% url 'submit_recharge' %}?lang={{ lang }}" method="POST" enctype="multipart/form-data" class="space-y-4 rounded-3xl border border-slate-200 bg-white p-5 shadow-sm">
+        {% csrf_token %}
+        <input type="hidden" name="payment_method" :value="method">
+
+        <label class="block text-[9px] font-black uppercase tracking-[0.15em] text-slate-400">{% if lang == 'en' %}Deposit amount{% else %}Depozit məbləği{% endif %}</label>
+
+        <div class="relative">
+            <span class="absolute left-4 top-1/2 -translate-y-1/2 font-black text-slate-400 text-xs">AZN</span>
+            <input type="number" name="amount" required min="1" step="0.01" placeholder="0.00"
+                   class="w-full pl-14 pr-4 py-3.5 bg-white border border-slate-200 rounded-[10px] outline-none focus:border-slate-900 font-mono font-black text-base text-slate-900 transition-all shadow-sm">
+        </div>
+
+        <div id="dropZone" class="bg-slate-50 border border-dashed border-slate-200 rounded-2xl py-5 text-center relative hover:border-slate-400 transition-colors group">
+            <input type="file" name="proof" id="proofInput" class="absolute inset-0 opacity-0 cursor-pointer" required onchange="updateFileName(this)">
+
+            <div id="uploadUI" class="flex flex-col items-center justify-center gap-2">
+                <div class="flex items-center justify-center gap-2">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" class="text-slate-400" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4m2-5l5 5 5-5m-5 5V3"/></svg>
+                    <p id="fileNameDisplay" class="text-[11px] font-bold text-slate-500 uppercase tracking-tight">
+                        {% if lang == 'en' %}Upload Proof{% else %}Qəbzi yükləyin{% endif %}
+                    </p>
+                </div>
+                <img id="imagePreview" class="hidden mt-2 w-20 h-20 object-cover rounded-lg border-2 border-white shadow-md mx-auto">
+            </div>
+        </div>
+
+        <button type="submit" id="submitBtn"
+                style="background-color: #f78522;"
+                class="w-full text-white font-black py-4 active:scale-[0.98] transition-all uppercase text-[10px] tracking-[0.2em] mt-2 rounded-[4px] shadow-sm">
+                {% if lang == 'en' %}Submit for review{% else %}Yoxlama üçün göndərin{% endif %}
+        </button>
+        <p class="text-center text-[9px] font-bold leading-relaxed text-slate-400">{% if lang == 'en' %}Your balance is credited after the receipt is verified.{% else %}Qəbz təsdiqləndikdən sonra məbləğ balansınıza əlavə olunur.{% endif %}</p>
+    </form>
+
+    <div class="border-t border-slate-100 my-8"></div>
+
+    <div class="mb-10">
+        <div class="flex items-center justify-between mb-4 px-1">
+            <h3 class="text-[10px] font-black text-slate-400 uppercase tracking-[0.2em]">
+                {% if lang == 'en' %}Recharge History{% else %}Depozit tarixçəsi{% endif %}
+            </h3>
+            <span class="text-[8px] bg-white text-slate-500 px-2 py-0.5 rounded-full font-bold border border-slate-100">
+                {{ recharges.paginator.count }} Total
+            </span>
+        </div>
+
+        <div class="space-y-2.5">
+            {% for r in recharges %}
+            {% with status=r.status|lower %}
+            <div class="bg-white border border-slate-100 p-4 rounded-[1.2rem] flex items-center justify-between shadow-[0_2px_8px_-2px_rgba(0,0,0,0.04)] transition-all active:scale-[0.98]">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl flex items-center justify-center bg-slate-50 text-slate-600">
+                        <svg class="w-6 h-6" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" fill="currentColor">
+                            <path d="M545.2288 0Q431.45216 0 332.31872 49.5616q-96.88064 48.44544-162.21184 134.06208l55.1936 41.6768q54.07744-73.22624 139.12064-115.46624 85.05344-42.24 180.80768-42.24 110.39744 0 206.15168 56.32 93.50144 54.07744 147.57888 147.57888 56.32 95.75424 56.32 206.15168 0 110.39744-56.32 206.15168-54.07744 93.50144-147.57888 147.56864-95.75424 56.33024-206.15168 56.33024-95.75424 0-182.48704-42.81344-84.49024-41.6768-141.94688-114.90304l-50.688 41.68704q67.584 85.6064 164.46464 134.05184 100.25984 49.5616 210.65728 49.5616 129.55648 0 241.08032-65.3312 108.14464-64.21504 172.34944-172.35968Q1024 607.19104 1024 477.6448q0-129.55648-65.34144-239.95392-64.2048-108.14464-172.34944-172.34944Q674.78528 0 545.2288 0z m-50.688 627.46624q-27.0336-13.5168-43.93984-30.4128l-5.632-2.2528q-7.8848-4.5056-14.6432-4.5056-6.7584 0-12.9536 2.816-6.1952 2.816-8.448 7.3216-10.1376 10.1376-10.1376 20.2752 0 7.8848 2.816 13.5168 2.816 5.632 10.7008 13.5168 27.0336 24.79104 61.96224 41.68704 38.2976 12.3904 70.9632 16.896v78.85824h65.34144v-85.61664q59.70944-11.264 92.37504-43.93984 37.1712-39.424 37.1712-82.2272 0-60.83584-30.4128-85.61664-27.0336-27.04384-95.75424-43.93984V299.65312q27.0336 6.7584 40.5504 13.5168 24.79104 14.6432 31.54944 21.4016 6.7584 6.7584 16.896 6.7584 5.632 0 11.8272-2.816 6.1952-2.816 8.448-7.3216 10.1376-10.1376 10.1376-21.4016 0-15.7696-16.896-27.0336-27.0336-20.2752-45.056-27.04384-31.54944-12.3904-57.45664-16.896v-68.7104h-68.72064v65.3312q-56.32 4.5056-99.13344 40.56064-37.1712 37.1712-37.1712 85.61664 0 55.1936 34.36544 84.48 34.36544 29.29664 101.94944 45.056v149.82144q-33.792-6.7584-50.688-13.5168z m116.02944-119.40864q30.4128 10.1376 47.3088 27.0336 18.03264 20.2752 18.03264 41.68704 0 19.1488-18.03264 37.1712-10.1376 10.1376-43.9296 23.6544V508.0576h-3.3792zM491.1616 402.16576q-16.896-16.896-16.896-40.56064t16.896-40.56064q15.7696-13.5168 50.688-24.7808v134.05184l-20.2752-10.1376q-21.4016-11.264-30.4128-18.0224zM129.54624 511.4368h208.40448v-67.59424H129.54624l67.59424-68.7104-47.31904-47.31904L0 477.6448l149.82144 149.82144 47.31904-47.3088-67.59424-68.72064z"></path>
+                        </svg>
+                    </div>
+
+                    <div>
+                        <p class="text-xs font-black text-slate-800">AZN {{ r.amount }}</p>
+                        <p class="text-[9px] text-slate-400 font-bold leading-none mt-1">{{ r.created_at|date:"d M, H:i" }}</p>
+                    </div>
+                </div>
+
+                <div class="text-right">
+                    <span class="text-[7px] font-black uppercase tracking-widest px-2.5 py-1 rounded-md border inline-block whitespace-nowrap
+                        {% if status == 'pending' %}
+                            border-amber-100 text-amber-600 bg-amber-50/50
+                        {% elif status == 'approved' or status == 'completed' or status == 'success' %}
+                            border-emerald-100 text-emerald-600 bg-emerald-50/50
+                        {% else %}
+                            border-rose-100 text-rose-600 bg-rose-50/50
+                        {% endif %}">
+                        {% if lang == 'en' %}
+                            {% if status == 'pending' %}Pending{% elif status == 'approved' or status == 'completed' or status == 'success' %}Success{% else %}Rejected{% endif %}
+                        {% else %}
+                            {% if status == 'pending' %}GÖZLƏYİR{% elif status == 'approved' or status == 'completed' or status == 'success' %}TAMAMLANIB{% else %}RƏDD EDİLİB{% endif %}
+                        {% endif %}
+                    </span>
+                </div>
+            </div>
+            {% endwith %}
+            {% empty %}
+            <div class="py-10 text-center bg-white rounded-2xl border border-dashed border-slate-200">
+                <p class="text-[10px] font-black text-slate-300 uppercase tracking-widest">
+                    {% if lang == 'en' %}No recharge history{% else %}Depozit tarixçəsi yoxdur{% endif %}
+                </p>
+            </div>
+            {% endfor %}
+        </div>
+
+        {% if recharges.has_other_pages %}
+        <div id="recharge-pagination-controls" class="mt-8 flex justify-center items-center gap-2 pb-10">
+            {% if recharges.has_previous %}
+                <a href="?tab=recharge&lang={{ lang }}&recharge_page={{ recharges.previous_page_number }}"
+                   class="px-4 py-2 bg-white border border-slate-200 rounded text-xs font-bold text-slate-600 active:scale-95 transition-transform shadow-sm">
+                    &laquo;
+                </a>
+            {% endif %}
+
+            <span class="px-4 py-2 bg-white border border-slate-200 rounded text-xs font-bold text-slate-400 shadow-sm">
+                {{ recharges.number }} / {{ recharges.paginator.num_pages }}
+            </span>
+
+            {% if recharges.has_next %}
+                <a href="?tab=recharge&lang={{ lang }}&recharge_page={{ recharges.next_page_number }}"
+                   class="px-4 py-2 bg-white border border-slate-200 rounded text-xs font-bold text-slate-600 active:scale-95 transition-transform shadow-sm">
+                    &raquo;
+                </a>
+            {% endif %}
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+<div id="qrModal" class="hidden fixed inset-0 z-[1000] bg-black/85 backdrop-blur-md flex items-center justify-center p-4" onclick="closeQR()">
+    <div class="w-full max-w-sm bg-white rounded-3xl p-6 relative animate-in zoom-in duration-200" onclick="event.stopPropagation()">
+        <button onclick="closeQR()" class="absolute -top-12 right-0 text-white p-2">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+
+        {% if request.user.profile.recharge_qr %}
+            <div class="bg-white rounded-2xl mb-4 overflow-hidden border border-slate-50">
+                <img src="{{ request.user.profile.recharge_qr.url }}" class="w-full h-auto max-h-[60vh] object-contain">
+            </div>
+            <a href="{{ request.user.profile.recharge_qr.url }}" download="QR.png" class="flex items-center justify-center gap-3 w-full bg-slate-900 text-white py-4 rounded-2xl font-black uppercase tracking-widest text-[11px]">
+                {% if lang == 'en' %}Save Image{% else %}Şəkli yadda saxlayın{% endif %}
+            </a>
+        {% elif global_settings.global_recharge_qr %}
+            <div class="bg-white rounded-2xl mb-4 overflow-hidden border border-slate-50">
+                <img src="{{ global_settings.global_recharge_qr.url }}" class="w-full h-auto max-h-[60vh] object-contain">
+            </div>
+            <a href="{{ global_settings.global_recharge_qr.url }}" download="Global_QR.png" class="flex items-center justify-center gap-3 w-full bg-slate-900 text-white py-4 rounded-2xl font-black uppercase tracking-widest text-[11px]">
+                {% if lang == 'en' %}Save Image{% else %}Şəkli yadda saxlayın{% endif %}
+            </a>
+        {% endif %}
+    </div>
+</div>
+
+<script>
+    function openQR() {
+        // Only open if there is an image available
+        const hasUserQr = "{{ request.user.profile.recharge_qr }}";
+        const hasGlobalQr = "{{ global_settings.global_recharge_qr }}";
+        if (hasUserQr || hasGlobalQr) {
+            document.getElementById('qrModal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+    }
+
+    function closeQR() { document.getElementById('qrModal').classList.add('hidden'); document.body.style.overflow = 'auto'; }
+
+    function updateFileName(input) {
+        const display = document.getElementById('fileNameDisplay');
+        const zone = document.getElementById('dropZone');
+        const preview = document.getElementById('imagePreview');
+
+        if (input.files && input.files[0]) {
+            display.innerText = "✓ " + input.files[0].name;
+            zone.classList.replace('border-slate-200', 'border-emerald-500');
+            zone.classList.add('bg-emerald-50/30');
+            display.classList.add('text-emerald-600');
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                preview.src = e.target.result;
+                preview.classList.remove('hidden');
+            }
+            reader.readAsDataURL(input.files[0]);
+        }
+    }
+
+    document.getElementById('rechargeForm').onsubmit = function() {
+        const btn = document.getElementById('submitBtn');
+        btn.disabled = true;
+        btn.innerHTML = '{% if lang == "en" %}PROCESSING...{% else %}İŞLƏNİR...{% endif %}';
+        btn.classList.add('opacity-50', 'cursor-not-allowed');
+    };
+
+    function copyToClipboard(text) {
+        if (!text || text === "None") return;
+        navigator.clipboard.writeText(text);
+        const btn = event.currentTarget;
+        const originalHtml = btn.innerHTML;
+        btn.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>';
+        setTimeout(() => { btn.innerHTML = originalHtml; }, 2000);
+    }
+</script>
+
+<style>
+    .hidden { display: none !important; }
+    .copy-button {
+        border-radius: 0.75rem;
+        background: #f1f5f9;
+        color: #475569;
+        padding: 0.5rem 0.75rem;
+        font-size: 0.625rem;
+        font-weight: 900;
+        text-transform: uppercase;
+        transition: all 0.15s ease;
+    }
+    .copy-button:active { transform: scale(0.95); background: #e2e8f0; }
+</style>

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 40" role="img" aria-label="Azerbaijan flag">
+  <path fill="#00b5e2" d="M0 0h60v13.334H0z"/>
+  <path fill="#ef3340" d="M0 13.333h60v13.334H0z"/>
+  <path fill="#509e2f" d="M0 26.666h60V40H0z"/>
+  <circle cx="28" cy="20" r="6" fill="#fff"/>
+  <circle cx="30" cy="20" r="5" fill="#ef3340"/>
+  <path fill="#fff" d="m36 16.2 1.18 2.18 2.44-.42-1.7 1.8 1.7 1.8-2.44-.42L36 23.32l-1.18-2.18-2.44.42 1.7-1.8-1.7-1.8 2.44.42z"/>
+</svg>

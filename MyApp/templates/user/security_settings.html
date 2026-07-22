@@ -1,0 +1,159 @@
+<div class="px-4 py-4 min-h-[calc(100vh-120px)] animate-in fade-in duration-500 font-sans">
+
+  <div class="flex items-center justify-between mb-8 px-2">
+          <a href="?tab=profile&lang={{ request.GET.lang }}" class="flex items-center gap-2 text-slate-400 active:scale-90 transition-all">
+              <div class="bg-slate-50 p-2 rounded-xl border border-slate-100">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+              </div>
+              <span class="text-[10px] font-black uppercase tracking-[0.15em] text-slate-400">
+                  {% if request.GET.lang == 'en' %}Back{% else %}Geri{% endif %}
+              </span>
+          </a>
+
+          <h2 class="text-[11px] font-black text-slate-800 uppercase tracking-[0.25em] mr-4">
+              {% if request.GET.lang == 'en' %}Security{% else %}Təhlükəsizlik{% endif %}
+          </h2>
+
+          <div class="w-12"></div>
+      </div>
+
+    <div class="flex bg-slate-100 p-1 rounded-2xl mb-6">
+        <button onclick="switchTab('login-tab')" id="btn-login-tab" class="flex-1 py-3 text-[10px] font-black uppercase tracking-widest rounded-xl transition-all bg-white text-slate-800 shadow-sm">
+            {% if request.GET.lang == 'en' %}Login{% else %}Giriş{% endif %}
+        </button>
+        <button onclick="switchTab('pin-tab')" id="btn-pin-tab" class="flex-1 py-3 text-[10px] font-black uppercase tracking-widest rounded-xl transition-all text-slate-400">
+            {% if request.GET.lang == 'en' %}Withdrawal PIN{% else %}Çıxarış PIN-i{% endif %}
+        </button>
+    </div>
+
+    <div class="space-y-6">
+        <div id="login-tab" class="tab-content block animate-in slide-in-from-left-2 duration-300">
+            <div class="bg-white rounded-[32px] border border-slate-100 p-6 shadow-sm">
+                <form action="{% url 'update_security' %}?lang={{ request.GET.lang }}" method="POST" class="space-y-5" onsubmit="return validatePasswords('login')">
+                    {% csrf_token %}
+                    <input type="hidden" name="action" value="login_password">
+
+                    <div class="space-y-1.5">
+                        <label class="text-[10px] font-black text-slate-400 uppercase ml-2">{% if request.GET.lang == 'en' %}Old Password{% else %}Köhnə parol{% endif %}</label>
+                        <div class="relative">
+                            <input type="password" name="old_password" required class="w-full px-5 py-4 bg-slate-50 border border-slate-100 rounded-2xl text-sm font-bold focus:outline-none focus:border-[#f78522]/50 transition-all" placeholder="••••••••">
+                            <button type="button" onclick="togglePass(this)" class="absolute right-4 top-1/2 -translate-y-1/2 text-slate-300">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="space-y-1.5">
+                        <label class="text-[10px] font-black text-slate-400 uppercase ml-2">{% if request.GET.lang == 'en' %}New Password{% else %}Yeni parol{% endif %}</label>
+                        <div class="relative">
+                            <input type="password" id="login_new" name="new_password" required class="w-full px-5 py-4 bg-slate-50 border border-slate-100 rounded-2xl text-sm font-bold focus:outline-none focus:border-[#f78522]/50 transition-all" placeholder="••••••••">
+                            <button type="button" onclick="togglePass(this)" class="absolute right-4 top-1/2 -translate-y-1/2 text-slate-300">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="space-y-1.5">
+                        <label class="text-[10px] font-black text-slate-400 uppercase ml-2">{% if request.GET.lang == 'en' %}Confirm New{% else %}Yeni parolu təsdiqləyin{% endif %}</label>
+                        <div class="relative">
+                            <input type="password" id="login_confirm" name="confirm_password" required class="w-full px-5 py-4 bg-slate-50 border border-slate-100 rounded-2xl text-sm font-bold focus:outline-none focus:border-[#f78522]/50 transition-all" placeholder="••••••••">
+                            <button type="button" onclick="togglePass(this)" class="absolute right-4 top-1/2 -translate-y-1/2 text-slate-300">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="w-full bg-[#f78522] text-white py-4 rounded-2xl font-black text-[11px] uppercase tracking-[0.2em] shadow-lg shadow-orange-200 active:scale-[0.98] transition-all mt-4">
+                        {% if request.GET.lang == 'en' %}Save Login Changes{% else %}Giriş dəyişikliklərini yadda saxlayın{% endif %}
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <div id="pin-tab" class="tab-content hidden animate-in slide-in-from-right-2 duration-300">
+            <div class="bg-white rounded-[32px] border border-slate-100 p-6 shadow-sm">
+                <form action="{% url 'update_security' %}?lang={{ request.GET.lang }}" method="POST" class="space-y-5" onsubmit="return validatePasswords('pin')">
+                    {% csrf_token %}
+                    <input type="hidden" name="action" value="withdrawal_password">
+
+                    <div class="space-y-1.5">
+                        <label class="text-[10px] font-black text-slate-400 uppercase ml-2">{% if request.GET.lang == 'en' %}Old PIN{% else %}Köhnə PIN{% endif %}</label>
+                        <div class="relative">
+                            <input type="password" name="old_password" required maxlength="6" inputmode="numeric" class="w-full px-5 py-4 bg-slate-50 border border-slate-100 rounded-2xl text-sm font-bold focus:outline-none focus:border-[#f78522]/50 transition-all tracking-[0.5em]" placeholder="••••••">
+                            <button type="button" onclick="togglePass(this)" class="absolute right-4 top-1/2 -translate-y-1/2 text-slate-300">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="space-y-1.5">
+                        <label class="text-[10px] font-black text-slate-400 uppercase ml-2">{% if request.GET.lang == 'en' %}New PIN{% else %}Yeni PIN{% endif %}</label>
+                        <div class="relative">
+                            <input type="password" id="pin_new" name="new_password" required maxlength="6" inputmode="numeric" class="w-full px-5 py-4 bg-slate-50 border border-slate-100 rounded-2xl text-sm font-bold focus:outline-none focus:border-[#f78522]/50 transition-all tracking-[0.5em]" placeholder="••••••">
+                            <button type="button" onclick="togglePass(this)" class="absolute right-4 top-1/2 -translate-y-1/2 text-slate-300">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="space-y-1.5">
+                        <label class="text-[10px] font-black text-slate-400 uppercase ml-2">{% if request.GET.lang == 'en' %}Confirm PIN{% else %}PIN-i təsdiqləyin{% endif %}</label>
+                        <div class="relative">
+                            <input type="password" id="pin_confirm" name="confirm_password" required maxlength="6" inputmode="numeric" class="w-full px-5 py-4 bg-slate-50 border border-slate-100 rounded-2xl text-sm font-bold focus:outline-none focus:border-[#f78522]/50 transition-all tracking-[0.5em]" placeholder="••••••">
+                            <button type="button" onclick="togglePass(this)" class="absolute right-4 top-1/2 -translate-y-1/2 text-slate-300">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="w-full bg-[#f78522] text-white py-4 rounded-2xl font-black text-[11px] uppercase tracking-[0.2em] shadow-lg shadow-orange-200 active:scale-[0.98] transition-all mt-4">
+                        {% if request.GET.lang == 'en' %}Update Secret PIN{% else %}Məxfi PIN-i yeniləyin{% endif %}
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function togglePass(btn) {
+        const input = btn.parentElement.querySelector('input');
+        const isPassword = input.type === "password";
+        input.type = isPassword ? "text" : "password";
+
+        btn.innerHTML = isPassword
+            ? `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f78522" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 19c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg>`
+            : `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>`;
+    }
+
+    function switchTab(tabId) {
+        document.querySelectorAll('.tab-content').forEach(tab => tab.classList.add('hidden'));
+        document.getElementById(tabId).classList.remove('hidden');
+
+        const loginBtn = document.getElementById('btn-login-tab');
+        const pinBtn = document.getElementById('btn-pin-tab');
+
+        if(tabId === 'login-tab') {
+            loginBtn.classList.add('bg-white', 'text-slate-800', 'shadow-sm');
+            loginBtn.classList.remove('text-slate-400');
+            pinBtn.classList.remove('bg-white', 'text-slate-800', 'shadow-sm');
+            pinBtn.classList.add('text-slate-400');
+        } else {
+            pinBtn.classList.add('bg-white', 'text-slate-800', 'shadow-sm');
+            pinBtn.classList.remove('text-slate-400');
+            loginBtn.classList.remove('bg-white', 'text-slate-800', 'shadow-sm');
+            loginBtn.classList.add('text-slate-400');
+        }
+    }
+
+    function validatePasswords(type) {
+        const newPass = document.getElementById(type + '_new').value;
+        const confirmPass = document.getElementById(type + '_confirm').value;
+
+        if (newPass !== confirmPass) {
+            alert("{% if request.GET.lang == 'en' %}Passwords do not match!{% else %}Parollar uyğun gəlmir!{% endif %}");
+            return false;
+        }
+        return true;
+    }
+</script>

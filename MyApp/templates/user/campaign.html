@@ -1,0 +1,150 @@
+<div class="flex flex-col gap-0 p-0 animate-in fade-in duration-500 bg-[#f7f8fa] min-h-screen text-slate-800 pb-24 pt-6">
+
+    <div class="px-4">
+        <a href="javascript:history.back()" class="flex items-center gap-2 text-slate-400 mb-5 active:opacity-50 transition-colors">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m12 19-7-7 7-7M19 12H5"></path></svg>
+            <span class="text-xs font-bold uppercase tracking-tight">
+                {% if lang == 'en' %}Back{% elif lang == 'ru' %}Назад{% else %}Geri{% endif %}
+            </span>
+        </a>
+    </div>
+
+    <div class="bg-slate-950 p-8 text-white relative overflow-hidden">
+        <div class="absolute -right-12 -top-12 w-44 h-44 bg-[#f78522]/20 rounded-full blur-2xl"></div>
+        <div class="absolute right-7 bottom-5 w-20 h-20 border border-white/10 rounded-full"></div>
+
+        <div class="relative z-10">
+            <span class="inline-flex items-center rounded-full bg-[#f78522] px-3 py-1 text-[9px] font-black uppercase tracking-[0.18em]">
+                {% if lang == 'en' %}Monthly Program{% elif lang == 'ru' %}Ежемесячная программа{% else %}Aylıq proqram{% endif %}
+            </span>
+            <h1 class="mt-4 text-2xl font-black uppercase tracking-tighter leading-tight">
+                {% if lang == 'en' %}30-Day Salary Program{% elif lang == 'ru' %}30-дневная программа зарплат{% else %}30 günlük maaş proqramı{% endif %}
+            </h1>
+            <p class="mt-2 text-xs font-medium text-white/70">
+                {% if lang == 'en' %}Earn monthly salaries plus a 200 AZN reward in your first month{% elif lang == 'ru' %}Получайте ежемесячную зарплату и награду 200 AZN в первый месяц{% else %}Aylıq maaşlar və ilk ayınızda 200 AZN mükafat qazanın{% endif %}
+            </p>
+        </div>
+    </div>
+
+    <div class="p-4 -mt-6 relative z-10 space-y-4">
+
+        <div class="bg-white rounded-[2rem] p-5 shadow-sm border border-orange-100">
+            <div class="flex items-center gap-4">
+                <div class="w-12 h-12 shrink-0 rounded-2xl bg-orange-50 text-[#f78522] flex items-center justify-center">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13"/><path d="M3 6h.01M3 12h.01M3 18h.01"/></svg>
+                </div>
+                <div>
+                    <p class="text-[10px] font-black text-[#f78522] uppercase tracking-widest">
+                        {% if lang == 'en' %}Daily Goal{% elif lang == 'ru' %}Ежедневная цель{% else %}Gündəlik məqsəd{% endif %}
+                    </p>
+                    <p class="mt-1 text-[11px] font-semibold text-slate-600 leading-relaxed">
+                        {% if lang == 'en' %}Complete two full task sets each day. Two completed sets count as one successful workday.{% elif lang == 'ru' %}Выполняйте два полных набора заданий каждый день. Два завершённых набора считаются одним рабочим днём.{% else %}Hər gün iki tam tapşırıq dəstini tamamlayın. İki tamamlanmış dəst bir uğurlu iş günü hesab olunur.{% endif %}
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-[2rem] p-5 shadow-sm border border-gray-100">
+            <div class="flex items-center justify-between mb-5">
+                <div>
+                    <p class="text-[10px] font-black text-slate-400 uppercase tracking-widest">
+                        {% if lang == 'en' %}Monthly Salary Progress{% elif lang == 'ru' %}Этапы ежемесячной зарплаты{% else %}Aylıq maaş mərhələləri{% endif %}
+                    </p>
+                    <h2 class="mt-1 text-base font-black text-slate-900">
+                        {% if lang == 'en' %}Complete every work milestone{% elif lang == 'ru' %}Завершите каждый рабочий этап{% else %}Hər iş mərhələsini tamamlayın{% endif %}
+                    </h2>
+                </div>
+                <div class="rounded-2xl bg-slate-900 px-3 py-2 text-right text-white">
+                    <p class="text-[8px] font-bold uppercase tracking-wider text-white/50">{% if lang == 'ru' %}Первый месяц{% elif lang == 'az' %}İlk ay{% else %}First Month{% endif %}</p>
+                    <p class="text-sm font-black">2,350 AZN</p>
+                </div>
+            </div>
+
+            <div class="relative space-y-3">
+                <div class="absolute left-[21px] top-8 bottom-8 w-px bg-orange-100"></div>
+
+                <div class="relative flex gap-4 rounded-2xl bg-orange-50/70 border border-orange-100 p-4">
+                    <div class="relative z-10 w-11 h-11 shrink-0 rounded-2xl bg-[#f78522] text-white flex flex-col items-center justify-center shadow-md shadow-orange-100">
+                        <span class="text-[8px] font-bold uppercase leading-none">{% if lang == 'ru' %}День{% elif lang == 'az' %}Gün{% else %}Day{% endif %}</span>
+                        <span class="text-base font-black leading-none mt-1">1</span>
+                    </div>
+                    <div class="min-w-0 flex-1">
+                        <div class="flex items-start justify-between gap-3">
+                            <h3 class="text-xs font-black text-slate-900">{% if lang == 'en' %}New User Reward{% elif lang == 'ru' %}Награда новому пользователю{% else %}Yeni istifadəçi mükafatı{% endif %}</h3>
+                            <span class="shrink-0 text-sm font-black text-[#f78522]">200 AZN</span>
+                        </div>
+                        <p class="mt-1.5 text-[10px] font-medium text-slate-500 leading-relaxed">
+                            {% if lang == 'en' %}Complete your first workday and receive support from the company for your future tasks.{% elif lang == 'ru' %}Завершите первый рабочий день и получите поддержку компании для будущих заданий.{% else %}İlk iş gününüzü tamamlayın və gələcək tapşırıqlarınız üçün şirkətdən dəstək alın.{% endif %}
+                        </p>
+                    </div>
+                </div>
+
+                <div class="relative flex gap-4 rounded-2xl bg-slate-50 border border-slate-100 p-4">
+                    <div class="relative z-10 w-11 h-11 shrink-0 rounded-2xl bg-white border-2 border-[#f78522] text-[#f78522] flex flex-col items-center justify-center">
+                        <span class="text-[8px] font-bold uppercase leading-none">{% if lang == 'ru' %}День{% elif lang == 'az' %}Gün{% else %}Day{% endif %}</span>
+                        <span class="text-base font-black leading-none mt-1">5</span>
+                    </div>
+                    <div class="min-w-0 flex-1">
+                        <div class="flex items-start justify-between gap-3">
+                            <h3 class="text-xs font-black text-slate-900">{% if lang == 'en' %}5-Day Salary{% elif lang == 'ru' %}Зарплата за 5 дней{% else %}5 günlük maaş{% endif %}</h3>
+                            <span class="shrink-0 text-sm font-black text-[#f78522]">+300 AZN</span>
+                        </div>
+                        <p class="mt-1.5 text-[10px] font-medium text-slate-500 leading-relaxed">
+                            {% if lang == 'en' %}Complete five consecutive workdays to receive this salary. Earn it again in every monthly cycle.{% elif lang == 'ru' %}Завершите пять рабочих дней подряд, чтобы получить эту зарплату. Получайте её снова каждый месяц.{% else %}Bu maaşı almaq üçün ardıcıl beş iş gününü tamamlayın. Onu hər aylıq dövrdə yenidən qazanın.{% endif %}
+                        </p>
+                    </div>
+                </div>
+
+                <div class="relative flex gap-4 rounded-2xl bg-slate-50 border border-slate-100 p-4">
+                    <div class="relative z-10 w-11 h-11 shrink-0 rounded-2xl bg-white border-2 border-[#f78522] text-[#f78522] flex flex-col items-center justify-center">
+                        <span class="text-[8px] font-bold uppercase leading-none">{% if lang == 'ru' %}День{% elif lang == 'az' %}Gün{% else %}Day{% endif %}</span>
+                        <span class="text-base font-black leading-none mt-1">15</span>
+                    </div>
+                    <div class="min-w-0 flex-1">
+                        <div class="flex items-start justify-between gap-3">
+                            <h3 class="text-xs font-black text-slate-900">{% if lang == 'en' %}15-Day Salary{% elif lang == 'ru' %}Зарплата за 15 дней{% else %}15 günlük maaş{% endif %}</h3>
+                            <span class="shrink-0 text-sm font-black text-[#f78522]">+550 AZN</span>
+                        </div>
+                        <p class="mt-1.5 text-[10px] font-medium text-slate-500 leading-relaxed">
+                            {% if lang == 'en' %}Reach 15 consecutive workdays to receive this salary. Earn it again in every monthly cycle.{% elif lang == 'ru' %}Достигните 15 рабочих дней подряд, чтобы получить эту зарплату. Получайте её снова каждый месяц.{% else %}Bu maaşı almaq üçün ardıcıl 15 iş gününə çatın. Onu hər aylıq dövrdə yenidən qazanın.{% endif %}
+                        </p>
+                    </div>
+                </div>
+
+                <div class="relative flex gap-4 rounded-2xl bg-slate-900 border border-slate-800 p-4 text-white">
+                    <div class="relative z-10 w-11 h-11 shrink-0 rounded-2xl bg-[#f78522] text-white flex flex-col items-center justify-center shadow-md shadow-orange-950/20">
+                        <span class="text-[8px] font-bold uppercase leading-none">{% if lang == 'ru' %}День{% elif lang == 'az' %}Gün{% else %}Day{% endif %}</span>
+                        <span class="text-base font-black leading-none mt-1">30</span>
+                    </div>
+                    <div class="min-w-0 flex-1">
+                        <div class="flex items-start justify-between gap-3">
+                            <h3 class="text-xs font-black">{% if lang == 'en' %}30-Day Salary{% elif lang == 'ru' %}Зарплата за 30 дней{% else %}30 günlük maaş{% endif %}</h3>
+                            <span class="shrink-0 text-sm font-black text-orange-400">+1,300 AZN</span>
+                        </div>
+                        <p class="mt-1.5 text-[10px] font-medium text-white/60 leading-relaxed">
+                            {% if lang == 'en' %}Complete 30 consecutive workdays to receive this salary. Earn it again in every monthly cycle.{% elif lang == 'ru' %}Завершите 30 рабочих дней подряд, чтобы получить эту зарплату. Получайте её снова каждый месяц.{% else %}Bu maaşı almaq üçün ardıcıl 30 iş gününü tamamlayın. Onu hər aylıq dövrdə yenidən qazanın.{% endif %}
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-4 flex items-center justify-between gap-4 rounded-2xl border border-orange-100 bg-orange-50 px-4 py-3">
+                <div class="min-w-0">
+                    <p class="text-[9px] font-black uppercase tracking-widest text-[#f78522]">
+                        {% if lang == 'en' %}Monthly Salary Total{% elif lang == 'ru' %}Общая зарплата за месяц{% else %}Aylıq maaş cəmi{% endif %}
+                    </p>
+                    <p class="mt-1 text-[10px] font-medium leading-relaxed text-slate-500">
+                        {% if lang == 'en' %}Earn it again after completing each new monthly cycle.{% elif lang == 'ru' %}Получайте эту сумму снова после завершения каждого нового месячного цикла.{% else %}Hər yeni aylıq dövrü tamamladıqdan sonra bu məbləği yenidən qazanın.{% endif %}
+                    </p>
+                </div>
+                <span class="shrink-0 text-sm font-black text-[#f78522]">2,150 AZN</span>
+            </div>
+        </div>
+
+        <a href="?tab=mission&lang={{ lang }}" class="flex w-full items-center justify-center gap-2 rounded-2xl bg-[#f78522] px-5 py-4 text-[11px] font-black uppercase tracking-[0.18em] text-white shadow-lg shadow-orange-200 active:scale-[0.98] transition-transform">
+            {% if lang == 'en' %}Start Today's Tasks{% elif lang == 'ru' %}Начать задания на сегодня{% else %}Bugünkü tapşırıqlara başlayın{% endif %}
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+
+    </div>
+</div>

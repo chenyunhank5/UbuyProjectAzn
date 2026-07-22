@@ -1,0 +1,695 @@
+<div x-data="{
+  openEdit: false,
+  openAdd: false,
+  openGlobalQR: false,
+  openBalance: false,
+  openAssign: false,
+  searchQuery: '',
+  activeTab: 'account',
+  editUser: {
+      id: '', name: '', phone: '', vip: '', credit: 100,
+      method: '', bank_name: '', acc_name: '', acc_num: '', bank_phone: '',
+      withdraw_pass: '',
+      recharge_name: '',
+      recharge_qr_url: '',
+      invite_code: ''
+  },
+  pass: '',
+  passConf: '',
+  pin: '',
+  pinConf: '',
+  balanceData: { id: '', name: '', current: 0 },
+  assignData: { id: '', name: '' },
+  openMessage: false,
+  messageData: { id: '', name: '' }
+}">
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 mb-8">
+    <div>
+        <h2 class="text-2xl font-bold text-slate-800 dark:text-white tracking-tight">User Management</h2>
+        <p class="text-sm text-slate-500">View and manage all registered accounts.</p>
+    </div>
+
+    <div class="flex flex-col md:flex-row items-center gap-3">
+        <form method="GET" class="flex items-center gap-2 w-full md:w-auto">
+            <input type="hidden" name="tab" value="users">
+            <div class="relative flex-1 md:flex-none">
+                <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs">🔍</span>
+                <input type="text" name="user_q" value="{{ user_query }}"
+                       placeholder="Search username or phone..."
+                       class="w-full md:w-64 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl pl-9 pr-4 py-2 text-sm focus:ring-2 focus:ring-blue-500 outline-none transition-all">
+            </div>
+            <button type="submit" class="bg-blue-600 text-white px-5 py-2 rounded-xl text-sm font-bold shadow-lg shadow-blue-600/20 hover:bg-blue-700 transition-all">
+                Search
+            </button>
+        </form>
+        <button @click="openGlobalQR = true"
+                    class="w-full md:w-auto inline-flex items-center justify-center px-5 py-2.5 bg-blue-600 text-white text-[10px] font-black tracking-widest rounded-xl transition-all shadow-lg gap-2 hover:bg-blue-700 active:scale-95">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v1m0 11v1m5-10v1m0 11v1m-10-6h-1m11 0h-1M7 8h10M7 12h10m-10 4h10"></path>
+                </svg>
+                GLOBAL RECHARGE QR
+            </button>
+        <button @click="openAdd = true"
+                class="w-full md:w-auto inline-flex items-center justify-center px-5 py-2.5 bg-slate-900 dark:bg-white dark:text-slate-900 text-white text-[10px] font-black tracking-widest rounded-xl transition-all shadow-lg gap-2 hover:scale-[1.02] active:scale-95">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"></path>
+            </svg>
+            ADD NEW USER
+        </button>
+    </div>
+</div>
+    <div class="bg-white dark:bg-slate-900/50 rounded-xl shadow-sm border border-slate-200 dark:border-slate-800 overflow-hidden transition-colors duration-300">
+        <table class="w-full text-left border-collapse">
+            <thead class="bg-slate-50 dark:bg-slate-800/50 border-b border-slate-200 dark:border-slate-800">
+                <tr>
+                    <th class="px-6 py-4 text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">User / Phone</th>
+                    <th class="px-6 py-4 text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider text-center">QR Code</th>
+                    <th class="px-6 py-4 text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Invite Code</th>
+                    <th class="px-6 py-4 text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Balance</th>
+                    <th class="px-6 py-4 text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">VIP Level</th>
+                    <th class="px-6 py-4 text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Missions</th>
+                    <th class="px-6 py-4 text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Credit</th>
+                    <th class="px-6 py-4 text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider text-right">Actions</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+                {% for user in users %}
+                <tr
+                    x-show="searchQuery === '' ||
+                            '{{ user.username }}'.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                            '{{ user.profile.phone_number }}'.includes(searchQuery) ||
+                            '{{ user.profile.invite_code }}'.toLowerCase().includes(searchQuery.toLowerCase())"
+                    class="hover:bg-slate-50 dark:hover:bg-slate-800/30 transition-colors text-sm"
+                >
+                    <td class="px-6 py-4">
+                        <div class="flex flex-col">
+                            <span class="font-bold text-slate-800 dark:text-slate-200">{{ user.username }}</span>
+                            <span class="text-xs text-slate-500 dark:text-slate-500">{{ user.profile.phone_number }}</span>
+                        </div>
+                    </td>
+                    <td class="px-6 py-4 text-center">
+                        <div class="flex justify-center">
+
+                            {# ✅ USER QR (PRIORITY) #}
+                            {% if user.profile.recharge_qr %}
+                                <div class="relative group">
+                                    <img src="{{ user.profile.recharge_qr.url }}"
+                                         class="w-10 h-10 rounded-lg border-2 border-blue-500/30 object-cover shadow-sm transition-transform hover:scale-110">
+
+                                    <!-- Blue indicator -->
+                                    <span class="absolute -top-1 -right-1 flex h-3 w-3">
+                                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75"></span>
+                                        <span class="relative inline-flex rounded-full h-3 w-3 bg-blue-500"></span>
+                                    </span>
+                                </div>
+
+                            {# ✅ GLOBAL QR (SAFE CHECK) #}
+                            {% elif global_settings and global_settings.global_recharge_qr %}
+                                <div class="relative group opacity-40 hover:opacity-100 transition-opacity">
+                                    <img src="{{ global_settings.global_recharge_qr.url }}"
+                                         class="w-10 h-10 rounded-lg border border-slate-200 dark:border-slate-700 object-cover grayscale">
+
+                                    <!-- GLOBAL badge -->
+                                    <div class="absolute inset-0 flex items-center justify-center">
+                                        <span class="bg-slate-900/80 text-white text-[6px] font-black px-1 rounded uppercase tracking-tighter">
+                                            GLOBAL
+                                        </span>
+                                    </div>
+                                </div>
+
+                            {# ❌ NO QR #}
+                            {% else %}
+                                <div class="w-10 h-10 rounded-lg border-2 border-dashed border-slate-200 dark:border-slate-800 flex items-center justify-center">
+                                    <svg class="w-4 h-4 text-slate-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                              d="M6 18L18 6M6 6l12 12"></path>
+                                    </svg>
+                                </div>
+                            {% endif %}
+
+                        </div>
+                    </td>
+                    <td class="px-6 py-4">
+                        <span class="font-mono text-[11px] font-black px-2 py-1 bg-slate-100 dark:bg-slate-800/50 rounded border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400 uppercase">
+                            {{ user.profile.invite_code|default:"N/A" }}
+                        </span>
+                    </td>
+                    <td class="px-6 py-4 font-mono font-bold text-blue-600 dark:text-blue-400">AZN {{ user.profile.balance }}</td>
+                    <td class="px-6 py-4">
+                        <span class="bg-amber-100 dark:bg-amber-900/20 text-amber-700 dark:text-amber-500 text-[10px] px-2 py-0.5 rounded-full border border-amber-200 dark:border-amber-800 font-bold uppercase">
+                            {{ user.profile.membership_vip.name|default:"VIP 0" }}
+                        </span>
+                    </td>
+                    <td class="px-6 py-4">
+                        <div class="flex flex-col gap-1 min-w-[80px]">
+                            <div class="flex justify-between items-end">
+                                <span class="font-black text-xs {% if user.profile.missions_count >= user.profile.membership_vip.max_tasks %}text-rose-500{% else %}text-slate-700 dark:text-slate-300{% endif %}">
+                                    {{ user.profile.missions_count }}
+                                </span>
+                                <span class="text-[9px] font-bold text-slate-400 uppercase">
+                                    Maximum: {{ user.profile.membership_vip.max_tasks|default:"0" }}
+                                </span>
+                            </div>
+                            <div class="w-full bg-slate-100 dark:bg-slate-800 rounded-full h-1 overflow-hidden">
+                                <div class="bg-blue-500 h-full transition-all"
+                                     style="width: calc(({{ user.profile.missions_count }} / {{ user.profile.membership_vip.max_tasks|default:1 }}) * 100%)">
+                                </div>
+                            </div>
+                        </div>
+                    </td>
+                    <td class="px-6 py-4 font-bold text-slate-600 dark:text-slate-400">{{ user.profile.credit_points }}<span class="text-[10px] opacity-50">/100</span></td>
+                    <td class="px-6 py-4 text-right">
+                      <div class="flex items-center justify-end gap-1.5">
+                          <form action="{% url 'reset_user_missions' user.id %}" method="POST" onsubmit="return confirm('Reset all daily progress for {{ user.username }}?');">
+                              {% csrf_token %}
+                              <button type="submit"
+                                  class="px-2.5 py-1 text-[10px] font-bold text-amber-600 border border-amber-600 rounded hover:bg-amber-50 transition-colors flex items-center gap-1">
+                                  <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+                                  </svg>
+                                  RESET
+                              </button>
+                          </form>
+
+                          <button @click="
+                              activeTab = 'account';
+                              pass = ''; passConf = '';
+                              pin = '{{ user.profile.withdrawal_password|default:'' }}';
+                              pinConf = '{{ user.profile.withdrawal_password|default:'' }}';
+                              openEdit = true; editUser = {
+                                  id: '{{ user.id }}',
+                                  name: '{{ user.username|escapejs }}',
+                                  phone: '{{ user.profile.phone_number|escapejs }}',
+                                  vip: '{{ user.profile.membership_vip.id|default:'' }}',
+                                  credit: '{{ user.profile.credit_points }}',
+                                  invite_code: '{{ user.profile.invite_code|escapejs }}',
+                                  method: '{{ user.profile.withdrawal_method|default:''|escapejs }}',
+                                  bank_name: '{{ user.profile.bank_name|default:''|escapejs }}',
+                                  acc_name: '{{ user.profile.account_name|default:''|escapejs }}',
+                                  acc_num: '{{ user.profile.account_number|default:''|escapejs }}',
+                                  bank_phone: '{{ user.profile.bank_phone_number|default:''|escapejs }}',
+                                  recharge_name: '{{ user.profile.recharge_receiver_name|escapejs }}',
+                                  recharge_qr_url: '{% if user.profile.recharge_qr %}{{ user.profile.recharge_qr.url }}{% endif %}'
+                              }" class="px-2.5 py-1 text-[10px] font-bold text-blue-600 border border-blue-600 rounded hover:bg-blue-50">EDIT</button>
+                              <a href="/staff/assign-trap/{{ user.id }}/"
+                                 class="px-2.5 py-1 text-[10px] font-bold text-violet-600 border border-violet-600 rounded hover:bg-violet-50 transition-colors inline-block text-center">
+                                  ASSIGN
+                              </a>
+                          <button @click="openBalance = true; balanceData = { id: '{{ user.id }}', name: '{{ user.username|escapejs }}', current: '{{ user.profile.balance }}' }"
+                              class="px-2.5 py-1 text-[10px] font-bold text-emerald-600 border border-emerald-600 rounded hover:bg-emerald-50">BALANCE</button>
+
+                          <button @click="openMessage = true; messageData = { id: '{{ user.id }}', name: '{{ user.username|escapejs }}' }"
+                                  class="px-2.5 py-1 text-[10px] font-bold text-indigo-600 border border-indigo-600 rounded hover:bg-indigo-50 transition-colors flex items-center gap-1">
+                              <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"></path>
+                              </svg>
+                              MESSAGE
+                          </button>
+                          <form action="{% url 'toggle_withdrawal' user.id %}" method="POST">
+                              {% csrf_token %}
+                              <button type="submit"
+                                  class="px-3 py-1.5 rounded-lg text-[10px] font-black tracking-tighter transition-all border
+                              {% if user.profile.can_withdraw %}
+                                bg-emerald-50 text-emerald-600 border-emerald-200 hover:bg-emerald-100
+                              {% else %}
+                                bg-rose-50 text-rose-600 border-rose-200 hover:bg-rose-100
+                              {% endif %}">
+                              {% if user.profile.can_withdraw %}
+                                  ✅ ENABLED
+                              {% else %}
+                                  🚫 DISABLED
+                              {% endif %}
+                              </button>
+                          </form>
+                      </div>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+        <div class="px-6 py-4 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between bg-slate-50/50 dark:bg-slate-900/50">
+
+          <div class="text-xs text-slate-500 font-medium">
+              {% if users.paginator.count > 0 %}
+                  Showing
+                  <span class="text-slate-800 dark:text-slate-200 font-bold">
+                      {{ users.start_index }}-{{ users.end_index }}
+                  </span>
+                  of {{ users.paginator.count }}
+              {% else %}
+                  No users found
+              {% endif %}
+          </div>
+
+          {% if users.has_other_pages %}
+          <div class="flex gap-2">
+              {% if users.has_previous %}
+                  <a href="?tab=users&user_page={{ users.previous_page_number }}{% if user_q %}&user_q={{ user_q }}{% endif %}"
+                     class="px-4 py-2 text-xs font-bold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800 transition-all text-slate-700 dark:text-slate-200 shadow-sm flex items-center">
+                      <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+                      </svg>
+                      Previous
+                  </a>
+              {% else %}
+                  <span class="px-4 py-2 text-xs font-bold bg-slate-100 dark:bg-slate-800/50 text-slate-400 border border-slate-200 dark:border-slate-800 rounded-xl cursor-not-allowed flex items-center">
+                      Previous
+                  </span>
+              {% endif %}
+
+              {% if users.has_next %}
+                  <a href="?tab=users&user_page={{ users.next_page_number }}{% if user_q %}&user_q={{ user_q }}{% endif %}"
+                     class="px-4 py-2 text-xs font-bold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800 transition-all text-slate-700 dark:text-slate-200 shadow-sm flex items-center">
+                      Next
+                      <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3 ml-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                      </svg>
+                  </a>
+              {% else %}
+                  <span class="px-4 py-2 text-xs font-bold bg-slate-100 dark:bg-slate-800/50 text-slate-400 border border-slate-200 dark:border-slate-800 rounded-xl cursor-not-allowed flex items-center">
+                      Next
+                  </span>
+              {% endif %}
+          </div>
+          {% endif %}
+    </div>
+    <div x-show="openEdit" x-cloak class="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4">
+        <div @click.away="openEdit = false" class="bg-white dark:bg-slate-900 w-full max-w-xl rounded-2xl shadow-2xl border dark:border-slate-800 overflow-hidden flex flex-col max-h-[90vh]">
+
+            <div class="p-6 pb-0 border-b dark:border-slate-800">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="text-lg font-bold text-slate-800 dark:text-white">Manage User</h3>
+                    <button @click="openEdit = false" class="text-slate-400 hover:text-slate-600 text-2xl">&times;</button>
+                </div>
+                <div class="flex gap-4 overflow-x-auto no-scrollbar">
+                    <button type="button" @click="activeTab = 'account'" :class="activeTab === 'account' ? 'text-blue-600 border-blue-600' : 'text-slate-400 border-transparent hover:text-slate-600'" class="pb-3 text-xs font-black uppercase tracking-widest border-b-2 transition-all whitespace-nowrap">Account</button>
+                    <button type="button" @click="activeTab = 'bank'" :class="activeTab === 'bank' ? 'text-blue-600 border-blue-600' : 'text-slate-400 border-transparent hover:text-slate-600'" class="pb-3 text-xs font-black uppercase tracking-widest border-b-2 transition-all whitespace-nowrap">Bank Info</button>
+                    <button type="button" @click="activeTab = 'recharge'" :class="activeTab === 'recharge' ? 'text-blue-600 border-blue-600' : 'text-slate-400 border-transparent hover:text-slate-600'" class="pb-3 text-xs font-black uppercase tracking-widest border-b-2 transition-all whitespace-nowrap text-blue-500">Recharge QR</button>
+                    <button type="button" @click="activeTab = 'security'" :class="activeTab === 'security' ? 'text-blue-600 border-blue-600' : 'text-slate-400 border-transparent hover:text-slate-600'" class="pb-3 text-xs font-black uppercase tracking-widest border-b-2 transition-all whitespace-nowrap">Security</button>
+                </div>
+            </div>
+            <form :action="'/staff/update/' + editUser.id + '/'" method="POST" enctype="multipart/form-data" class="flex flex-col flex-1 overflow-hidden">
+                {% csrf_token %}
+                <div class="p-6 overflow-y-auto flex-1">
+
+                    <div x-show="activeTab === 'account'" class="space-y-4">
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="col-span-2">
+                                <label class="block text-[10px] font-bold text-slate-400 uppercase mb-1">Username</label>
+                                <input type="text" name="username" x-model="editUser.name" class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 dark:text-white rounded-lg px-3 py-2 outline-none focus:ring-2 focus:ring-blue-500">
+                            </div>
+
+                            <div>
+                                <label class="block text-[10px] font-bold text-slate-400 uppercase mb-1">Phone Number</label>
+                                <input type="text" name="phone" x-model="editUser.phone" class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 dark:text-white rounded-lg px-3 py-2 outline-none">
+                            </div>
+
+                            <div>
+                                <label class="block text-[10px] font-bold text-slate-400 uppercase mb-1">VIP Level</label>
+                                <select name="vip" x-model="editUser.vip" class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 dark:text-white rounded-lg px-3 py-2 outline-none">
+                                    <option value="">No VIP</option>
+
+                                    {% for vip in vip_levels %}
+                                        <option value="{{ vip.id }}">{{ vip.name }}</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+
+                            <div class="col-span-1">
+                                <label class="block text-[10px] font-bold text-slate-400 uppercase mb-1">Credit Points</label>
+                                <input type="number" name="credit" x-model="editUser.credit" min="0" max="100" class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 dark:text-white rounded-lg px-3 py-2 outline-none">
+                            </div>
+
+                            <div class="col-span-1">
+                                <label class="block text-[10px] font-bold text-slate-400 uppercase mb-1">Order Number</label>
+                                <input type="number" name="missions_count" x-model="editUser.missions_count" :placeholder="editUser.missions_count" min="0" class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 dark:text-white rounded-lg px-3 py-2 outline-none">
+                            </div>
+                        </div>
+                    </div>
+                    <div x-show="activeTab === 'bank'" class="space-y-4">
+                        <div class="grid grid-cols-2 gap-4">
+
+                            <!-- Method -->
+                            <div class="col-span-2">
+                                <label class="block text-[10px] font-bold text-slate-400 uppercase mb-1">Method</label>
+                                <select name="withdrawal_method" x-model="editUser.method"
+                                    class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 dark:text-white rounded-lg px-3 py-2 outline-none">
+
+                                    <option value="">Select Method</option>
+                                    <option value="bank_transfer">Bank Transfer</option>
+                                    <option value="tigo_money">Tigo Money</option>
+                                    <option value="yape">Yape</option>
+                                    <option value="yasta">Yasta</option>
+                                    <option value="altoke">Altoke</option>
+                                </select>
+                            </div>
+
+                            <!-- Bank Name: only bank_transfer -->
+                            <div class="col-span-2" x-show="editUser.method === 'bank_transfer'">
+                                <label class="block text-[10px] font-bold text-slate-400 uppercase mb-1">Bank Name</label>
+                                <select name="bank_name" x-model="editUser.bank_name"
+                                    class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 dark:text-white rounded-lg px-3 py-2 outline-none">
+
+                                    <option value="">Select Bank</option>
+                                    {% for bank in azerbaijan_banks %}
+                                        <option value="{{ bank }}">{{ bank }}</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+
+                            <!-- Account / Wallet Name -->
+                            <div class="col-span-2">
+                                <label class="block text-[10px] font-bold text-slate-400 uppercase mb-1">
+                                    <span x-show="editUser.method === 'bank_transfer'">Account Name</span>
+                                    <span x-show="editUser.method !== 'bank_transfer'">Wallet Name</span>
+                                </label>
+                                <input type="text" name="account_name" x-model="editUser.acc_name"
+                                    class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 dark:text-white rounded-lg px-3 py-2 outline-none">
+                            </div>
+
+                            <!-- Account Number: only bank_transfer -->
+                            <div class="col-span-2" x-show="editUser.method === 'bank_transfer'">
+                                <label class="block text-[10px] font-bold text-slate-400 uppercase mb-1">Account Number / CI</label>
+                                <input type="text" name="account_number" x-model="editUser.acc_num"
+                                    class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 dark:text-white rounded-lg px-3 py-2 outline-none">
+                            </div>
+
+                            <!-- Phone Number: bank phone or wallet phone -->
+                            <div class="col-span-2">
+                                <label class="block text-[10px] font-bold text-slate-400 uppercase mb-1">
+                                    <span x-show="editUser.method === 'bank_transfer'">Bank Phone</span>
+                                    <span x-show="editUser.method !== 'bank_transfer'">Wallet Phone Number</span>
+                                </label>
+                                <input type="text" name="bank_phone_number" x-model="editUser.bank_phone"
+                                    class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 dark:text-white rounded-lg px-3 py-2 outline-none">
+                            </div>
+
+                        </div>
+                    </div>
+                    <div x-show="activeTab === 'recharge'" class="space-y-6" x-data="{ confirmDelete: false, resetToGlobal: false }">
+                        <div class="bg-blue-50 dark:bg-blue-900/10 p-4 rounded-xl border border-blue-100 dark:border-blue-800/30">
+                            <p class="text-[11px] text-blue-600 dark:text-blue-400 font-bold uppercase tracking-widest mb-1">Receiver Profile</p>
+                            <p class="text-xs text-slate-500">Configure the payment details shown to <span class="font-bold text-slate-700 dark:text-slate-300" x-text="editUser.name"></span>.</p>
+                        </div>
+
+                        <div class="p-4 border border-rose-200 dark:border-rose-900/40 rounded-xl bg-rose-50 dark:bg-rose-900/10 transition-all">
+                            <div class="flex items-start gap-3">
+                                <div class="pt-0.5">
+                                    <input type="checkbox" id="reset_all" name="reset_to_global" x-model="resetToGlobal"
+                                        class="w-4 h-4 text-rose-600 rounded border-rose-300 focus:ring-rose-500 cursor-pointer">
+                                </div>
+                                <div>
+                                    <label for="reset_all" class="text-[11px] font-black text-rose-600 uppercase tracking-tight cursor-pointer">Reset to Global Defaults</label>
+                                    <p class="text-[10px] text-rose-400 mt-0.5 leading-tight">Checking this will <b>wipe both the custom name and QR</b>. The user will revert to global business settings.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div :class="resetToGlobal ? 'opacity-40 pointer-events-none' : ''" class="space-y-6 transition-all">
+                            <div>
+                                <label class="block text-[10px] font-bold text-slate-400 uppercase mb-1">Receiver Name (Yape/Bank Holder)</label>
+                                <input type="text" name="recharge_receiver_name" x-model="editUser.recharge_name" class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 dark:text-white rounded-lg px-3 py-2 outline-none focus:ring-2 focus:ring-blue-500">
+                            </div>
+
+                            <div>
+                                <label class="block text-[10px] font-bold text-slate-400 uppercase mb-2">QR Code Status</label>
+                                <div class="flex flex-col gap-4">
+                                    <div class="relative w-full aspect-square max-w-[240px] mx-auto bg-slate-50 dark:bg-slate-800 rounded-2xl border-2 border-dashed border-slate-200 dark:border-slate-700 flex flex-col items-center justify-center overflow-hidden shadow-inner">
+
+                                        <div class="absolute top-2 right-2">
+                                            <template x-if="editUser.recharge_qr_url">
+                                                <span class="px-2 py-0.5 bg-green-500 text-white text-[8px] font-black uppercase rounded-full shadow-sm">User Specific</span>
+                                            </template>
+                                            <template x-if="!editUser.recharge_qr_url">
+                                                <span class="px-2 py-0.5 bg-blue-600 text-white text-[8px] font-black uppercase rounded-full shadow-sm">Global Default</span>
+                                            </template>
+                                        </div>
+
+                                        <template x-if="editUser.recharge_qr_url">
+                                            <img :src="editUser.recharge_qr_url" class="w-full h-full object-contain p-2">
+                                        </template>
+
+                                        <template x-if="!editUser.recharge_qr_url">
+                                            <div class="text-center p-6">
+                                                <img src="/media/recharge_qrs/global_recharge.png" class="w-24 h-24 object-contain opacity-40 grayscale mx-auto mb-2">
+                                                <p class="text-[10px] text-slate-400 font-black tracking-tighter uppercase leading-none">Global QR in Use</p>
+                                                <p class="text-[8px] text-slate-300 uppercase mt-1">No custom image uploaded</p>
+                                            </div>
+                                        </template>
+                                    </div>
+
+                                    <div class="bg-blue-50/50 dark:bg-blue-900/10 p-4 rounded-xl border border-blue-100 dark:border-blue-900/30">
+                                        <label class="block text-[10px] font-black text-blue-600 dark:text-blue-400 uppercase mb-2 tracking-widest">Assign Specific QR</label>
+                                        <input type="file" name="recharge_qr"
+                                            class="block w-full text-[10px] text-slate-500
+                                            file:mr-4 file:py-2 file:px-4
+                                            file:rounded-lg file:border-0
+                                            file:text-[10px] file:font-black file:uppercase
+                                            file:bg-blue-600 file:text-white
+                                            hover:file:bg-blue-700 transition-all cursor-pointer">
+                                        <p class="text-[9px] text-slate-400 mt-2 italic">Uploading here will override the Global QR for this user only.</p>
+                                    </div>
+
+                                    <template x-if="editUser.recharge_qr_url">
+                                        <div class="p-4 border border-rose-100 dark:border-rose-900/20 rounded-xl bg-rose-50/50 dark:bg-rose-900/5 transition-all">
+                                            <div class="flex items-start gap-3">
+                                                <div class="pt-0.5">
+                                                    <input type="checkbox" id="del_qr" name="delete_qr" x-model="confirmDelete"
+                                                        class="w-4 h-4 text-rose-600 rounded border-rose-300 focus:ring-rose-500 cursor-pointer">
+                                                </div>
+                                                <div>
+                                                    <label for="del_qr" class="text-[11px] font-black text-rose-600 uppercase tracking-tight cursor-pointer">Remove Custom QR</label>
+                                                    <p class="text-[10px] text-rose-400 mt-0.5 leading-tight">By removing this, the user will automatically revert to using the <b>Global Business QR</b>.</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </template>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div x-show="activeTab === 'security'" class="space-y-6">
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="col-span-2 text-[10px] font-black text-blue-600 uppercase tracking-widest border-b dark:border-slate-800 pb-1">Login Credentials</div>
+                            <div>
+                                <label class="block text-[10px] font-bold text-slate-400 uppercase mb-1">New Password</label>
+                                <input type="text" name="new_password" x-model="pass" placeholder="Empty = No Change" class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 dark:text-white rounded-lg px-3 py-2 outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-[10px] font-bold text-slate-400 uppercase mb-1">Confirm Password</label>
+                                <input type="text" x-model="passConf" placeholder="Repeat password"
+                                    :class="pass !== passConf && passConf !== '' ? 'border-rose-500' : 'border-slate-200'"
+                                    class="w-full bg-slate-50 dark:bg-slate-800 border dark:border-slate-700 dark:text-white rounded-lg px-3 py-2 outline-none">
+                            </div>
+
+                            <div class="col-span-2 text-[10px] font-black text-blue-600 uppercase tracking-widest border-b dark:border-slate-800 pb-1 mt-2">Withdrawal Security</div>
+                            <div>
+                                <label class="block text-[10px] font-bold text-slate-400 uppercase mb-1">Withdrawal PIN</label>
+                                <input type="text" name="withdrawal_password" x-model="pin" class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 dark:text-white rounded-lg px-3 py-2 outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-[10px] font-bold text-slate-400 uppercase mb-1">Confirm PIN</label>
+                                <input type="text" x-model="pinConf"
+                                    :class="pin !== pinConf && pinConf !== '' ? 'border-rose-500' : 'border-slate-200'"
+                                    class="w-full bg-slate-50 dark:bg-slate-800 border dark:border-slate-700 dark:text-white rounded-lg px-3 py-2 outline-none">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="p-6 border-t dark:border-slate-800 bg-slate-50 dark:bg-slate-900/50 flex gap-3">
+                    <button type="button" @click="openEdit = false" class="flex-1 px-4 py-2.5 border dark:border-slate-700 rounded-xl font-bold text-slate-500 text-sm hover:bg-slate-100 transition-colors">Cancel</button>
+                    <button type="submit"
+                            :disabled="(pass !== passConf) || (pin !== pinConf)"
+                            :class="(pass !== passConf) || (pin !== pinConf) ? 'opacity-50 cursor-not-allowed bg-slate-400' : 'bg-blue-600 hover:bg-blue-700 shadow-lg shadow-blue-600/20'"
+                            class="flex-1 px-4 py-2.5 text-white rounded-xl font-bold text-sm transition-all">Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div x-show="openAdd" x-cloak class="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4">
+        <div @click.away="openAdd = false" class="bg-white dark:bg-slate-900 w-full max-w-lg rounded-2xl shadow-2xl border dark:border-slate-800 overflow-hidden">
+            <div class="p-6 border-b dark:border-slate-800 flex justify-between items-center bg-slate-50/50 dark:bg-slate-800/50">
+                <h3 class="text-lg font-bold text-slate-800 dark:text-white uppercase tracking-tighter">Register New User</h3>
+                <button @click="openAdd = false" class="text-slate-400 hover:text-slate-600 text-2xl font-light">&times;</button>
+            </div>
+            <form action="/staff/add-user/" method="POST" class="p-6 space-y-4">
+                {% csrf_token %}
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="col-span-2">
+                        <label class="block text-[10px] font-bold text-slate-400 uppercase mb-1">Full Username</label>
+                        <input type="text" name="username" required placeholder="John Doe" class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 dark:text-white rounded-lg px-3 py-2 outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <div>
+                        <label class="block text-[10px] font-bold text-slate-400 uppercase mb-1">Phone Number</label>
+                        <input type="text" name="phone" required placeholder="71234567" class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 dark:text-white rounded-lg px-3 py-2 outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-[10px] font-bold text-slate-400 uppercase mb-1">Login Password</label>
+                        <input type="password" name="password" required class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 dark:text-white rounded-lg px-3 py-2 outline-none">
+                    </div>
+                </div>
+                <div class="pt-6 flex gap-3">
+                    <button type="button" @click="openAdd = false" class="flex-1 px-4 py-2.5 border dark:border-slate-700 rounded-xl font-bold text-slate-500 text-sm hover:bg-slate-50 transition-colors">Cancel</button>
+                    <button type="submit" class="flex-1 px-4 py-2.5 bg-blue-600 text-white rounded-xl font-bold text-sm shadow-lg shadow-blue-600/10">Create User</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    <div x-show="openBalance" x-cloak class="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4">
+        <div @click.away="openBalance = false" class="bg-white dark:bg-slate-900 w-full max-w-sm rounded-2xl p-6 shadow-2xl border dark:border-slate-800">
+            <h3 class="text-lg font-bold text-slate-800 dark:text-white mb-2 text-center">Adjust Balance</h3>
+            <p class="text-xs text-slate-500 mb-6 text-center">User: <span class="font-bold text-blue-600" x-text="balanceData.name"></span></p>
+            <form :action="'/staff/balance/' + balanceData.id + '/'" method="POST" class="space-y-4">
+                {% csrf_token %}
+                <input type="number" step="0.01" name="amount" placeholder="0.00" required class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 dark:text-white rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-emerald-500">
+                <div class="flex flex-col gap-2">
+                    <div class="flex gap-2">
+                        <button type="submit" name="action" value="add" class="flex-1 bg-emerald-600 text-white py-3 rounded-xl font-bold text-sm shadow-lg shadow-emerald-600/10 hover:bg-emerald-700 transition-colors">Add</button>
+                        <button type="submit" name="action" value="reduce" class="flex-1 bg-rose-600 text-white py-3 rounded-xl font-bold text-sm shadow-lg shadow-rose-600/10 hover:bg-rose-700 transition-colors">Reduce</button>
+                    </div>
+                    <button type="button" @click="openBalance = false" class="w-full bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 py-2.5 rounded-xl font-bold text-xs hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors uppercase tracking-widest">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    <div x-show="openMessage" x-cloak class="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4">
+    <div @click.away="openMessage = false" class="bg-white dark:bg-slate-900 w-full max-w-md rounded-2xl shadow-2xl border dark:border-slate-800 overflow-hidden">
+
+        <div class="p-6 border-b dark:border-slate-800 flex justify-between items-center bg-slate-50/50 dark:bg-slate-800/50">
+            <h3 class="text-lg font-bold text-slate-800 dark:text-white uppercase tracking-tighter">Send Message</h3>
+            <button @click="openMessage = false" class="text-slate-400 hover:text-slate-600 text-2xl font-light">&times;</button>
+        </div>
+
+        <form :action="'/staff/send-message/' + messageData.id + '/'" method="POST" class="p-6 space-y-4">
+            {% csrf_token %}
+            <div>
+                <label class="block text-[10px] font-bold text-slate-400 uppercase mb-1">Recipient</label>
+                <div class="text-sm font-bold text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-800 px-3 py-2 rounded-lg" x-text="messageData.name"></div>
+            </div>
+
+            <div>
+                <label class="block text-[10px] font-bold text-slate-400 uppercase mb-1">Message Content</label>
+                <textarea name="message" required rows="4"
+                          placeholder="Type your message to the user here..."
+                          class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 dark:text-white rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-indigo-500 text-sm transition-all"></textarea>
+            </div>
+
+            <div class="pt-4 flex gap-3">
+                <button type="button" @click="openMessage = false"
+                        class="flex-1 px-4 py-2.5 border dark:border-slate-700 rounded-xl font-bold text-slate-500 text-sm hover:bg-slate-50 transition-colors">
+                    Cancel
+                </button>
+                <button type="submit"
+                        class="flex-1 px-4 py-2.5 bg-indigo-600 text-white rounded-xl font-bold text-sm shadow-lg shadow-indigo-600/20 hover:bg-indigo-700 transition-all flex items-center justify-center gap-2">
+                    <span>Send Message</span>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                    </svg>
+                </button>
+            </div>
+        </form>
+    </div>
+
+</div>
+
+<div x-show="openGlobalQR" x-cloak class="fixed inset-0 z-[100] flex items-center justify-center bg-black/60 backdrop-blur-sm p-4">
+    <div @click.away="openGlobalQR = false" class="bg-white dark:bg-slate-900 w-full max-w-md rounded-2xl shadow-2xl border dark:border-slate-800 overflow-hidden">
+        <div class="p-6 border-b dark:border-slate-800 flex justify-between items-center">
+            <div class="flex flex-col">
+                <h3 class="text-lg font-bold text-slate-800 dark:text-white">Global Payment Config</h3>
+                <span class="text-[10px] text-blue-500 font-black uppercase tracking-widest">Master Fallback Settings</span>
+            </div>
+            <button @click="openGlobalQR = false" class="text-slate-400 hover:text-slate-600 text-2xl">&times;</button>
+        </div>
+
+        <form action="{% url 'update_global_qr' %}" method="POST" enctype="multipart/form-data" class="p-6">
+            {% csrf_token %}
+            <div class="space-y-5">
+
+                <!-- GLOBAL RECEIVER NAME -->
+                <div class="text-left">
+                    <label class="block text-[10px] font-black text-slate-400 uppercase mb-2 tracking-tighter">
+                        Global Receiver Name
+                    </label>
+
+                    <input type="text"
+                           name="global_recharge_receiver_name"
+                           value="{{ global_settings.global_recharge_receiver_name|default:'' }}"
+                           placeholder="Enter master beneficiary name..."
+                           class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-4 py-2.5 text-xs font-bold outline-none focus:ring-2 focus:ring-blue-500 transition-all text-slate-700 dark:text-slate-200">
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="text-left">
+                        <label class="block text-[10px] font-black text-slate-400 uppercase mb-2 tracking-tighter">Bank Name</label>
+                        <input type="text" name="global_bank_name" value="{{ global_settings.global_bank_name|default:'' }}" placeholder="e.g. ABB"
+                               class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-4 py-2.5 text-xs font-bold outline-none focus:ring-2 focus:ring-blue-500 text-slate-700 dark:text-slate-200">
+                    </div>
+                    <div class="text-left">
+                        <label class="block text-[10px] font-black text-slate-400 uppercase mb-2 tracking-tighter">Account Holder</label>
+                        <input type="text" name="global_bank_account_name" value="{{ global_settings.global_bank_account_name|default:'' }}" placeholder="Business or account name"
+                               class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-4 py-2.5 text-xs font-bold outline-none focus:ring-2 focus:ring-blue-500 text-slate-700 dark:text-slate-200">
+                    </div>
+                </div>
+
+                <div class="text-left">
+                    <label class="block text-[10px] font-black text-slate-400 uppercase mb-2 tracking-tighter">IBAN / Account Number</label>
+                    <input type="text" name="global_bank_iban" value="{{ global_settings.global_bank_iban|default:'' }}" placeholder="AZ00 XXXX 0000 0000 0000 0000 00"
+                           class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-4 py-2.5 text-xs font-mono font-bold outline-none focus:ring-2 focus:ring-blue-500 text-slate-700 dark:text-slate-200">
+                </div>
+
+                <!-- QR SECTION -->
+                <div class="text-center">
+
+                    <label class="block text-left text-[10px] font-black text-slate-400 uppercase mb-2 tracking-tighter">
+                        Current Master QR
+                    </label>
+
+                    <div class="aspect-square w-48 mx-auto bg-slate-100 dark:bg-slate-800 rounded-2xl border-2 border-dashed border-slate-200 dark:border-slate-700 flex items-center justify-center overflow-hidden mb-4 shadow-inner">
+
+                        {% if global_settings and global_settings.global_recharge_qr %}
+                            <img src="{{ global_settings.global_recharge_qr.url }}"
+                                 class="w-full h-full object-contain p-2">
+
+                        {% else %}
+                            <div class="flex flex-col items-center">
+                                <svg class="w-8 h-8 text-slate-300 mb-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                          d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                                </svg>
+                                <span class="text-[9px] text-slate-400 font-bold uppercase">
+                                    No QR Uploaded
+                                </span>
+                            </div>
+                        {% endif %}
+                    </div>
+
+                    <!-- UPLOAD NEW QR -->
+                    <div class="text-left">
+                        <label class="block text-[10px] font-black text-slate-400 uppercase mb-2 tracking-tighter">
+                            Upload New Master QR
+                        </label>
+
+                        <input type="file"
+                               name="global_qr"
+                               class="block w-full text-[10px] text-slate-500
+                                      file:mr-4 file:py-2 file:px-4 file:rounded-xl
+                                      file:border-0 file:text-[10px] file:font-black
+                                      file:uppercase file:bg-blue-600 file:text-white
+                                      hover:file:bg-blue-700 transition-all">
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="mt-8 flex gap-3">
+                <button type="button" @click="openGlobalQR = false" class="flex-1 px-4 py-3 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 rounded-xl text-[10px] font-black uppercase tracking-widest hover:bg-slate-50 dark:hover:bg-slate-800 transition-all">Cancel</button>
+                <button type="submit" class="flex-1 px-4 py-3 bg-blue-600 text-white rounded-xl text-[10px] font-black uppercase tracking-widest shadow-lg shadow-blue-600/30 hover:scale-[1.02] active:scale-95 transition-all">Save Changes</button>
+            </div>
+        </form>
+    </div>
+</div>
+</div>

@@ -1,0 +1,517 @@
+<div class="flex flex-col gap-0 p-0 animate-in fade-in duration-500 bg-[#f7f8fa] pt-6 text-slate-800">
+  <div class="relative w-full h-64 overflow-hidden cursor-grab active:cursor-grabbing" id="slider-container">
+      <div id="slider" class="flex w-full h-full pointer-events-none will-change-transform">
+          <img src="https://res.cloudinary.com/dkwg2x7qd/image/upload/v1784530243/IMG_1954_x7uvh0.png" class="w-full h-full object-cover flex-shrink-0" alt="Slide 1">
+          <img src="https://res.cloudinary.com/dkwg2x7qd/image/upload/v1784530247/IMG_1955_ejomve.png" class="w-full h-full object-cover flex-shrink-0" alt="Slide 2">
+          <img src="https://res.cloudinary.com/dkwg2x7qd/image/upload/v1784530246/IMG_1957_eifbxn.png" class="w-full h-full object-cover flex-shrink-0" alt="Slide 3">
+      </div>
+      <div class="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-2 z-20">
+        <div class="dot w-2 h-2 rounded-full bg-white transition-all duration-300 opacity-100 scale-125" data-index="0"></div>
+        <div class="dot w-2 h-2 rounded-full bg-white transition-all duration-300 opacity-40" data-index="1"></div>
+        <div class="dot w-2 h-2 rounded-full bg-white transition-all duration-300 opacity-40" data-index="2"></div>
+    </div>
+  </div>
+
+    <div class="bg-white p-4 shadow-sm mb-4">
+        <div class="grid grid-cols-4 gap-y-6 gap-x-2">
+            <a href="?tab=withdraw&lang={{ lang }}" class="flex flex-col items-center text-center">
+                <img src="https://res.cloudinary.com/dkwg2x7qd/image/upload/v1775312902/download_4_ijox13.png" class="w-10 h-10 mb-1" alt="Withdrawal">
+                <span class="text-[11px] font-medium leading-tight">
+                    {% if lang == 'en' %}Withdrawal{% else %}Çıxarış{% endif %}
+                </span>
+            </a>
+
+            <a href="?tab=recharge&lang={{ lang }}" class="flex flex-col items-center text-center">
+                <img src="https://res.cloudinary.com/dkwg2x7qd/image/upload/v1775312902/download_5_flfcf2.png" class="w-10 h-10 mb-1" alt="Deposit">
+                <span class="text-[11px] font-medium leading-tight">
+                    {% if lang == 'en' %}Deposit{% else %}Depozit{% endif %}
+                </span>
+            </a>
+
+            <a href="?tab=history&lang={{ request.GET.lang|default:'az' }}" class="flex flex-col items-center text-center">
+                <img src="https://res.cloudinary.com/dkwg2x7qd/image/upload/v1775312901/download_7_exqqzc.png" class="w-10 h-10 mb-1" alt="Notice">
+                <span class="text-[11px] font-medium leading-tight">
+                    {% if lang == 'en' %}Account History{% else %}Hesab tarixçəsi{% endif %}
+                </span>
+            </a>
+
+            <a href="?tab=campaign&lang={{ lang }}" class="flex flex-col items-center text-center">
+                <img src="https://res.cloudinary.com/dkwg2x7qd/image/upload/v1775312901/download_8_uczm9q.png" class="w-10 h-10 mb-1" alt="Campaign">
+                <span class="text-[11px] font-medium leading-tight">
+                    {% if lang == 'en' %}Campaign{% else %}Kampaniya{% endif %}
+                </span>
+            </a>
+
+            <a href="javascript:void(0)" onclick="toggleInviteModal()" class="flex flex-col items-center text-center">
+                <img src="https://res.cloudinary.com/dkwg2x7qd/image/upload/v1775312901/download_6_x6blhw.png" class="w-10 h-10 mb-1" alt="Service">
+                <span class="text-[11px] font-medium leading-tight">
+                    {% if lang == 'en' %}Invite{% else %}Dəvət et{% endif %}
+                </span>
+            </a>
+
+            <a href="?tab=faqs&lang={{ lang }}" class="flex flex-col items-center text-center">
+                <img src="https://res.cloudinary.com/dkwg2x7qd/image/upload/v1775312901/download_10_laivzw.png" class="w-10 h-10 mb-1" alt="FAQs">
+                <span class="text-[11px] font-medium leading-tight">
+                    {% if lang == 'en' %}FAQs{% else %}Suallar{% endif %}
+                </span>
+            </a>
+
+            <!--<a href="?tab=company_profile&lang={{ lang }}" class="flex flex-col items-center text-center">
+                <img src="https://res.cloudinary.com/dkwg2x7qd/image/upload/v1775312901/download_11_nepxza.png" class="w-10 h-10 mb-1" alt="Company">
+                <span class="text-[11px] font-medium leading-tight">
+                    {% if lang == 'en' %}Profile{% else %}Profil{% endif %}
+                </span>
+            </a>-->
+        </div>
+    </div>
+</div>
+
+<div class="px-3 pt-4 bg-[#f7f8fa]">
+    <div class="bg-white rounded-2xl p-5 shadow-sm border border-gray-100 relative overflow-hidden">
+
+        <div class="absolute -top-6 -right-6 w-24 h-24 bg-orange-500/5 rounded-full blur-2xl"></div>
+
+        <div class="flex items-center justify-between relative z-10">
+
+            <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-xl bg-slate-900 flex items-center justify-center text-white shadow-lg shadow-slate-100">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                </div>
+
+                <div class="flex flex-col">
+                    <span class="text-[10px] text-gray-400 uppercase font-bold tracking-wider leading-none mb-1">
+                        {% if lang == 'en' %}Welcome{% else %}Xoş gəlmisiniz{% endif %}
+                    </span>
+                    <h2 class="text-base font-black text-slate-800 leading-tight">
+                        {{ profile.user.username }}
+                    </h2>
+                    <div class="text-[11px] text-slate-400 font-medium mt-0.5 flex items-center gap-1">
+                        <span class="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse"></span>
+                        {{ profile.phone_number|default:"Verified User" }}
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-right flex flex-col items-end">
+                <span class="text-[10px] text-gray-400 uppercase font-bold tracking-widest mb-1">
+                    {% if lang == 'en' %}Your Balance{% else %}Balansınız{% endif %}
+                </span>
+                <div class="flex items-center gap-1.5">
+                    <span class="text-[11px] font-black text-orange-500">AZN</span>
+                    <span class="text-2xl font-black text-slate-900 tracking-tighter">
+                        {{ profile.balance|floatformat:2 }}
+                    </span>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="mt-4 pt-3 border-t border-gray-50 flex justify-between items-center">
+            <div class="flex gap-4">
+                <div class="flex flex-col">
+                    <span class="text-[8px] text-gray-400 uppercase font-bold">Account</span>
+                    <span class="text-[10px] font-bold text-slate-600">Standard VIP</span>
+                </div>
+            </div>
+            <div class="text-[10px] font-bold text-blue-900 bg-blue-50 px-2 py-0.5 rounded">
+                VIP{% if user.profile.membership_vip %} {{ user.profile.membership_vip.level_number }}{% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="flex gap-2 w-full p-2 bg-[#f7f8fa] overflow-hidden">
+    <div class="flex flex-col gap-2 w-[35%]">
+        <div class="bg-white p-2.5 rounded-xl shadow-sm border border-gray-100 flex-1 flex flex-col justify-between">
+            <div class="text-[10px] text-gray-400 uppercase tracking-tight">Online Users</div>
+            <div id="val-online" class="text-xl font-bold leading-none">4.49k</div>
+            <div class="text-[9px] text-emerald-500 whitespace-nowrap font-medium">+ 63% From Last Month</div>
+        </div>
+
+        <div class="bg-white p-2.5 rounded-xl shadow-sm border border-gray-100 flex-1 flex flex-col relative overflow-hidden">
+            <div class="relative z-10">
+                <div class="text-[10px] text-gray-400 uppercase tracking-tight">Order Completion</div>
+                <div id="val-completion" class="text-xl font-bold leading-none">6.61k</div>
+                <div class="text-[9px] text-emerald-500 font-medium">21% ↑</div>
+            </div>
+            <div class="absolute bottom-0 right-0 w-full h-16 opacity-80">
+                <svg viewBox="0 0 100 40" preserveAspectRatio="none" class="w-full h-full block">
+                    <path d="M0 40 Q 25 5 50 20 T 100 10 V 40 H 0 Z" fill="rgba(249, 115, 22, 0.08)"></path>
+                    <path d="M0 40 Q 25 5 50 20 T 100 10" fill="none" stroke="#f97316" stroke-width="1.2"></path>
+                </svg>
+            </div>
+        </div>
+    </div>
+
+    <div class="bg-white p-3 rounded-xl shadow-sm border border-gray-100 w-[32.5%] min-h-[10.625rem] flex flex-col relative overflow-hidden">
+        <div class="relative z-20">
+            <div class="text-[10px] text-gray-400 uppercase tracking-tight">Optimize Demand</div>
+            <div id="val-demand" class="text-xl font-bold leading-none py-1">1.73k</div>
+            <div class="text-[9px] text-emerald-500 font-medium leading-tight">+ 119% From Last Month</div>
+        </div>
+        <div class="absolute bottom-0 left-0 w-full h-28">
+            <svg viewBox="0 0 120 40" preserveAspectRatio="none" class="w-full h-full block">
+                <defs>
+                    <linearGradient id="orangeGradSlim" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" style="stop-color:#f97316;stop-opacity:0.2" />
+                        <stop offset="100%" style="stop-color:#f97316;stop-opacity:0" />
+                    </linearGradient>
+                </defs>
+                <path d="M0 40 C 20 15, 40 5, 60 20 S 100 0, 120 15 V 40 H 0 Z" fill="url(#orangeGradSlim)"></path>
+                <path d="M0 40 C 20 15, 40 5, 60 20 S 100 0, 120 15" fill="none" stroke="#f97316" stroke-width="1.2"></path>
+            </svg>
+        </div>
+    </div>
+
+    <div class="bg-white p-3 rounded-xl shadow-sm border border-gray-100 w-[32.5%] min-h-[10.625rem] flex flex-col relative overflow-hidden">
+        <div class="relative z-20">
+            <div class="text-[10px] text-gray-400 uppercase tracking-tight">Order Quantity</div>
+            <div id="val-quantity" class="text-xl font-bold leading-none py-1">32.38k</div>
+            <div class="text-[9px] text-emerald-500 font-medium">71% ↑</div>
+        </div>
+        <div class="absolute bottom-0 left-0 w-full h-28">
+            <svg viewBox="0 0 120 40" preserveAspectRatio="none" class="w-full h-full block">
+                <path d="M0 40 C 30 25, 50 5, 70 15 S 100 20, 120 5 V 40 H 0 Z" fill="url(#orangeGradSlim)"></path>
+                <path d="M0 40 C 30 25, 50 5, 70 15 S 100 20, 120 5" fill="none" stroke="#f97316" stroke-width="1.2"></path>
+            </svg>
+        </div>
+    </div>
+</div>
+
+<div class="u-m-t-20 px-4">
+    <div class="u-font-20 font-bold u-m-b-20" style="font-size: 16px; font-weight: 900; margin-bottom: 15px;">
+        {% if lang == 'en' %}User commission income dynamics{% else %}İstifadəçi komissiya gəlirlərinin dinamikası{% endif %}
+    </div>
+
+    <div class="van-swipe" style="height: 360px; overflow: hidden; background: #fff; border-radius: 8px;">
+        <div id="van-swipe-track" class="van-swipe__track--vertical" style="transition-duration: 500ms; transform: translateY(0px);"></div>
+    </div>
+</div>
+
+<div id="invite-modal" class="fixed inset-0 z-50 hidden flex items-end justify-center bg-black/50 transition-opacity">
+    <div class="bg-white rounded-t-2xl w-full max-w-md p-6 pb-8 animate-in slide-in-from-bottom duration-300">
+        <div class="flex items-center justify-between mb-4">
+            <h3 class="font-bold text-gray-900">{% if lang == 'en' %}Invite Friends{% else %}Dostları dəvət edin{% endif %}</h3>
+            <button onclick="toggleInviteModal()">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-gray-400"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
+            </button>
+        </div>
+
+        <div class="grid grid-cols-4 gap-4 mb-6">
+                    <button onclick="shareOnSocial('whatsapp')" class="flex flex-col items-center gap-2 active:scale-95 transition-transform">
+                        <div class="w-14 h-14 rounded-full bg-[#25D366] flex items-center justify-center text-white shadow-lg shadow-green-200">
+                            <svg width="28" height="28" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.414 0 .018 5.396.015 12.03c0 2.12.553 4.189 1.606 6.011L0 24l6.117-1.605a11.837 11.837 0 005.925 1.577h.005c6.632 0 12.032-5.398 12.035-12.032.002-3.218-1.248-6.242-3.517-8.512z"/></svg>
+                        </div>
+                        <span class="text-xs text-gray-600 font-medium">WhatsApp</span>
+                    </button>
+                    <button onclick="shareOnSocial('telegram')" class="flex flex-col items-center gap-2 active:scale-95 transition-transform">
+                        <div class="w-14 h-14 rounded-full bg-[#0088cc] flex items-center justify-center text-white shadow-lg shadow-blue-200">
+                            <svg width="26" height="26" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.161c-.18.717-.962 4.084-1.362 5.441-.168.56-.393.746-.593.765-.441.04-.774-.293-1.202-.573-.67-.438-1.048-.711-1.698-1.139-.751-.495-.264-.767.164-1.211.111-.116 2.055-1.887 2.093-2.049.005-.021.01-.099-.036-.14-.047-.04-.117-.027-.167-.016-.07.016-1.189.754-3.354 2.214-.317.218-.605.325-.863.318-.284-.007-.832-.162-1.239-.294-.499-.163-.895-.25-1.171-.25-.144 0-.254.016-.328.049-.241.104-.423.235-.551.402l-.004.004-.002.003c-.22.285-.246.602-.132.883.102.253.364.484.733.663.362.176.792.298 1.258.358.118.015.244.025.378.031.144-.131.298-.27.46-.416.581-.527 1.259-1.143 1.341-1.229.081-.086.162-.129.243-.129.081 0 .142.043.183.129.041.086.02.194-.041.28-.061.086-1.219 1.309-1.838 1.954-.153.161-.295.31-.422.443.149.034.293.073.432.115.421.127.818.283 1.18.459.349.17.652.366.906.577.254.21.439.439.544.693.106.254.129.544.07.87-.06.326-.22.684-.461 1.053-.241.369-.563.761-.941 1.149-.378.388-.813.762-1.259 1.09-.446.328-.909.605-1.348.802-.439.197-.852.321-1.211.332-.359.011-.649-.074-.847-.253-.198-.179-.311-.462-.311-.848 0-.386.113-.88.339-1.482.226-.602.565-1.312 1.018-2.129.453-.817 1.018-1.742 1.696-2.774l.118-.182c.118-.182.235-.365.353-.547.472-.73.945-1.46 1.341-2.054.396-.594.711-.994.863-1.149.152-.155.195-.12.195-.12s.043.035.043.12c0 .085-.043.25-.129.495-.086.245-.215.58-.387 1.006z"/></svg>
+                        </div>
+                        <span class="text-xs text-gray-600 font-medium">Telegram</span>
+                    </button>
+                    <button onclick="shareOnSocial('facebook')" class="flex flex-col items-center gap-2 active:scale-95 transition-transform">
+                        <div class="w-14 h-14 rounded-full bg-[#1877F2] flex items-center justify-center text-white shadow-lg shadow-blue-200">
+                            <svg width="28" height="28" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                        </div>
+                        <span class="text-xs text-gray-600 font-medium">Facebook</span>
+                    </button>
+                    <button onclick="copyInviteLink()" class="flex flex-col items-center gap-2 active:scale-95 transition-transform">
+                        <div class="w-14 h-14 rounded-full bg-gray-100 flex items-center justify-center text-gray-600 shadow-md">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                        </div>
+                        <span class="text-xs text-gray-600 font-medium">{% if lang == 'en' %}Copy{% else %}Kopyala{% endif %}</span>
+                    </button>
+                </div>
+
+        <p id="invite-url" class="text-xs text-gray-400 text-center break-all bg-gray-50 p-2 rounded"></p>
+    </div>
+</div>
+
+<script>
+    // --- Global Invite Logic ---
+    const inviteCode = "{{ request.user.profile.invite_code }}";
+    const currentLang = "{{ lang|default:'az' }}";
+    const baseUrl = window.location.origin;
+    const fullInviteLink = `${baseUrl}/register/?invite_code=${inviteCode}&lang=${currentLang}`;
+
+    document.addEventListener("DOMContentLoaded", () => {
+        const urlDisplay = document.getElementById('invite-url');
+        if(urlDisplay) urlDisplay.innerText = fullInviteLink;
+    });
+
+    function shareOnSocial(platform) {
+        let url = "";
+        const text = currentLang === 'en' ? "Join Shein and earn AZN!" : "Shein-ə qoşulun və AZN qazanın!";
+        if (platform === 'whatsapp') url = `https://api.whatsapp.com/send?text=${encodeURIComponent(text + " " + fullInviteLink)}`;
+        else if (platform === 'telegram') url = `https://t.me/share/url?url=${encodeURIComponent(fullInviteLink)}&text=${encodeURIComponent(text)}`;
+        else if (platform === 'facebook') url = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(fullInviteLink)}`;
+        window.open(url, '_blank');
+    }
+
+    // --- Commission Scroll Logic ---
+    const swipeTrack = document.getElementById('van-swipe-track');
+    const itemHeight = 90;
+
+    function generateRegionalPhone() {
+        const mobileCodes = ['10', '50', '51', '55', '60', '70', '77', '99'];
+        const mobileCode = mobileCodes[Math.floor(Math.random() * mobileCodes.length)];
+        const visibleEnding = String(Math.floor(Math.random() * 10000)).padStart(4, '0');
+        return `+994 ${mobileCode} *** ${visibleEnding.slice(0, 2)} ${visibleEnding.slice(2)}`;
+    }
+
+    function createSwipeItem() {
+        const amount = (Math.random() * 4000 + 500).toFixed(2);
+        const div = document.createElement('div');
+        div.className = "van-swipe-item";
+        div.style.height = itemHeight + "px";
+        div.style.display = "flex";
+        div.style.alignItems = "center";
+
+        div.innerHTML = `
+            <div class="flex-between align-center" style="display: flex; justify-content: space-between; align-items: center; width: 100%; padding: 0 10px;">
+                <div class="flex-full d-flex-center" style="display: flex; align-items: center;">
+                    <div class="el-image" style="width: 80px; height: 80px; flex-shrink: 0;">
+                        <img src="https://res.cloudinary.com/dkwg2x7qd/image/upload/v1784530244/IMG_1956_qj3l4w.png" class="el-image__inner" style="width: 100%; height: 100%; object-fit: contain;">
+                    </div>
+                    <span class="u-m-l-20" style="margin-left: 0px; font-weight: 600; color: #333;">${generateRegionalPhone()}</span>
+                </div>
+                <div class="w-150 flex-between" style="margin: 0.4rem; text-align: right;">
+                    <span style="display: block; font-size: 12px; color: #999;">{% if lang == 'en' %}Commission{% else %}Komissiya{% endif %}</span>
+                    <span class="u-m-l-20" style="font-weight: 900; color: #333;">AZN ${amount}</span>
+                </div>
+            </div>
+        `;
+        return div;
+    }
+
+    for (let i = 0; i < 10; i++) {
+        swipeTrack.appendChild(createSwipeItem());
+    }
+
+    let currentTranslateY = 0;
+    function startCommissionAnimation() {
+        setInterval(() => {
+            currentTranslateY -= itemHeight;
+            swipeTrack.style.transform = `translateY(${currentTranslateY}px)`;
+            swipeTrack.appendChild(createSwipeItem());
+        }, 3000);
+    }
+
+    startCommissionAnimation();
+
+    function fluctuateNumbers() {
+        const stats = [
+            { id: 'val-online', base: 4.48 },
+            { id: 'val-completion', base: 6.61 },
+            { id: 'val-demand', base: 1.73 },
+            { id: 'val-quantity', base: 32.38 }
+        ];
+
+        stats.forEach(stat => {
+            const element = document.getElementById(stat.id);
+            if (!element) return;
+            const change = (Math.random() - 0.5) * (stat.base * 0.01);
+            const newValue = (stat.base + change).toFixed(2);
+            element.innerText = newValue + 'k';
+        });
+    }
+
+    setInterval(fluctuateNumbers, 4000);
+
+    function toggleInviteModal() {
+        const modal = document.getElementById('invite-modal');
+        if (modal.classList.contains('hidden')) {
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        } else {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+    }
+
+    // --- Updated Copy Logic with Fallback ---
+    function copyInviteLink() {
+        const textToCopy = fullInviteLink;
+        const successMsg = currentLang === 'en' ? "Link copied to clipboard!" : "Keçid mübadilə buferinə kopyalandı!";
+        const failMsg = currentLang === 'en' ? "Failed to copy. Please copy manually." : "No se pudo copiar. Copie manualmente.";
+
+        if (navigator.clipboard && window.isSecureContext) {
+            navigator.clipboard.writeText(textToCopy).then(() => {
+                alert(successMsg);
+            }).catch(() => {
+                fallbackCopyText(textToCopy, successMsg, failMsg);
+            });
+        } else {
+            fallbackCopyText(textToCopy, successMsg, failMsg);
+        }
+    }
+
+    function fallbackCopyText(text, success, fail) {
+        const textArea = document.createElement("textarea");
+        textArea.value = text;
+        textArea.style.position = "fixed";
+        textArea.style.left = "-9999px";
+        textArea.style.top = "0";
+        document.body.appendChild(textArea);
+        textArea.focus();
+        textArea.select();
+        try {
+            const successful = document.execCommand('copy');
+            if (successful) alert(success);
+            else alert(fail);
+        } catch (err) {
+            alert(fail);
+        }
+        document.body.removeChild(textArea);
+    }
+
+    window.onclick = function(event) {
+        const modal = document.getElementById('invite-modal');
+        if (event.target == modal) {
+            toggleInviteModal();
+        }
+    }
+
+    const container = document.getElementById('slider-container');
+    const slider = document.getElementById('slider');
+    const allDots = Array.from(document.querySelectorAll('.dot'));
+    const originalSlides = slider ? Array.from(slider.children) : [];
+    const slideCount = originalSlides.length;
+
+    let currentIndex = 1;
+    let isDragging = false;
+    let startPosition = 0;
+    let dragDistance = 0;
+    let slideInterval = null;
+
+    // Clone the edge slides so the third-to-first transition stays continuous.
+    if (slider && slideCount > 1) {
+        const firstClone = originalSlides[0].cloneNode(true);
+        const lastClone = originalSlides[slideCount - 1].cloneNode(true);
+        firstClone.setAttribute('aria-hidden', 'true');
+        lastClone.setAttribute('aria-hidden', 'true');
+        slider.insertBefore(lastClone, originalSlides[0]);
+        slider.appendChild(firstClone);
+    }
+
+    function getRealIndex() {
+        return (currentIndex - 1 + slideCount) % slideCount;
+    }
+
+    function updateDots() {
+        const activeIndex = getRealIndex();
+        allDots.forEach((dot, index) => {
+            dot.classList.toggle('opacity-100', index === activeIndex);
+            dot.classList.toggle('scale-125', index === activeIndex);
+            dot.classList.toggle('opacity-40', index !== activeIndex);
+        });
+    }
+
+    function setSliderPosition(animate = true, offset = 0) {
+        if (!slider || !container || !slideCount) return;
+        slider.style.transition = animate
+            ? 'transform 700ms cubic-bezier(0.22, 1, 0.36, 1)'
+            : 'none';
+        slider.style.transform = `translate3d(${(-currentIndex * container.clientWidth) + offset}px, 0, 0)`;
+        updateDots();
+    }
+
+    function startAutoSlide() {
+        stopAutoSlide();
+        if (slideCount < 2 || document.hidden) return;
+        slideInterval = window.setInterval(() => {
+            currentIndex += 1;
+            setSliderPosition(true);
+        }, 4500);
+    }
+
+    function stopAutoSlide() {
+        if (slideInterval) window.clearInterval(slideInterval);
+        slideInterval = null;
+    }
+
+    function getPositionX(event) {
+        return event.type.startsWith('mouse')
+            ? event.clientX
+            : event.touches[0].clientX;
+    }
+
+    function dragStart(event) {
+        if (slideCount < 2) return;
+        stopAutoSlide();
+        isDragging = true;
+        dragDistance = 0;
+        startPosition = getPositionX(event);
+        slider.style.transition = 'none';
+    }
+
+    function dragAction(event) {
+        if (!isDragging) return;
+        dragDistance = getPositionX(event) - startPosition;
+        setSliderPosition(false, dragDistance);
+    }
+
+    function dragEnd() {
+        if (!isDragging) return;
+        isDragging = false;
+
+        const swipeThreshold = Math.min(70, container.clientWidth * 0.18);
+        if (dragDistance < -swipeThreshold) currentIndex += 1;
+        if (dragDistance > swipeThreshold) currentIndex -= 1;
+
+        dragDistance = 0;
+        setSliderPosition(true);
+        startAutoSlide();
+    }
+
+    if (container && slider && slideCount) {
+        container.addEventListener('mousedown', dragStart);
+        container.addEventListener('touchstart', dragStart, { passive: true });
+        container.addEventListener('mousemove', dragAction);
+        container.addEventListener('touchmove', dragAction, { passive: true });
+        container.addEventListener('mouseup', dragEnd);
+        container.addEventListener('touchend', dragEnd);
+        container.addEventListener('mouseleave', dragEnd);
+
+        slider.addEventListener('transitionend', () => {
+            if (currentIndex === 0) {
+                currentIndex = slideCount;
+                setSliderPosition(false);
+            } else if (currentIndex === slideCount + 1) {
+                currentIndex = 1;
+                setSliderPosition(false);
+            }
+        });
+
+        allDots.forEach((dot, index) => {
+            dot.addEventListener('click', () => {
+                stopAutoSlide();
+                currentIndex = index + 1;
+                setSliderPosition(true);
+                startAutoSlide();
+            });
+        });
+
+        window.addEventListener('resize', () => setSliderPosition(false));
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden) stopAutoSlide();
+            else startAutoSlide();
+        });
+
+        setSliderPosition(false);
+        startAutoSlide();
+    }
+
+</script>
+
+<style>
+    .van-swipe-item {
+        border-bottom: 1px solid #f7f8fa;
+    }
+    .u-m-l-20 { margin-left: 20px; }
+    .transition-opacity {
+        transition-property: opacity;
+        transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    }
+</style>

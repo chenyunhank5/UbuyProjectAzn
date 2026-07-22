@@ -1,0 +1,114 @@
+<div class="flex flex-col gap-0 p-0 animate-in fade-in duration-500 bg-[#f7f8fa] min-h-screen text-slate-800 pt-6">
+    <a href="javascript:history.back()" class="flex items-center gap-2 text-slate-400 mb-5 active:opacity-50 transition-colors px-4">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m12 19-7-7 7-7M19 12H5"></path></svg>
+        <span class="text-xs font-bold uppercase tracking-tight">{% if lang == 'en' %}Back{% else %}Geri{% endif %}</span>
+    </a>
+
+    <div class="bg-white p-6 pt-12 shadow-sm border-b border-gray-100">
+        <h1 class="text-xl font-black text-slate-800 uppercase tracking-tighter">
+            {% if lang == 'en' %}Help Center{% else %}Yardım mərkəzi{% endif %}
+        </h1>
+        <p class="text-xs text-gray-400 font-medium mt-1">{% if lang == 'en' %}Frequently Asked Questions{% else %}Tez-tez verilən suallar{% endif %}</p>
+    </div>
+
+    <div class="p-4 space-y-3">
+
+        <div class="bg-white rounded-xl border border-gray-100 overflow-hidden shadow-sm">
+            <button onclick="toggleFaq(1)" class="w-full p-4 text-left flex justify-between items-center">
+                <span class="text-sm font-bold text-slate-700">{% if lang == 'en' %}About Deposits{% else %}Depozitlər haqqında{% endif %}</span>
+                <svg id="icon-1" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-orange-500 transition-transform"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div id="ans-1" class="hidden px-4 pb-4 text-xs text-slate-500 leading-relaxed border-t border-gray-50 pt-3 space-y-2">
+                {% if lang == 'en' %}
+                <p>Due to the large amount of information available on the platform, users are advised to contact the Customer Service Center to confirm the receiver's bank account or digital banking details before making a deposit.</p>
+                <p>After a successful bank transfer, a screenshot of the transfer receipt is required in order to proceed with the user's deposit.</p>
+                <p>Please make sure that the recipient's bank information and amount match the details provided by support to ensure smooth crediting.</p>
+                <p>If you encounter any problems that cannot be resolved during the deposit procedure, please contact our Customer Service Center.</p>
+                <p class="font-medium text-slate-600">If you have any questions, please contact our online customer service!</p>
+                {% else %}
+                <p>Platformada çoxlu məlumat olduğuna görə, depozit etməzdən əvvəl alıcının bank hesabı və ya rəqəmsal bank məlumatlarını təsdiqləmək üçün Müştəri Xidmətləri Mərkəzi ilə əlaqə saxlamağınız tövsiyə olunur.</p>
+                <p>Bank köçürməsi uğurla tamamlandıqdan sonra depozitin işlənməsi üçün köçürmə qəbzinin ekran görüntüsü tələb olunur.</p>
+                <p>Məbləğin problemsiz hesaba köçürülməsi üçün alıcının bank məlumatlarının və məbləğin dəstək xidməti tərəfindən verilən məlumatlarla uyğun olduğuna əmin olun.</p>
+                <p>Depozit zamanı həll edə bilmədiyiniz problem yaranarsa, Müştəri Xidmətləri Mərkəzimizlə əlaqə saxlayın.</p>
+                <p class="font-medium text-slate-600">Hər hansı sualınız varsa, onlayn müştəri xidmətimizlə əlaqə saxlayın.</p>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="bg-white rounded-xl border border-gray-100 overflow-hidden shadow-sm">
+            <button onclick="toggleFaq(2)" class="w-full p-4 text-left flex justify-between items-center">
+                <span class="text-sm font-bold text-slate-700">{% if lang == 'en' %}About Products{% else %}Məhsullar haqqında{% endif %}</span>
+                <svg id="icon-2" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-orange-500 transition-transform"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div id="ans-2" class="hidden px-4 pb-4 text-xs text-slate-500 leading-relaxed border-t border-gray-50 pt-3 space-y-2">
+                {% if lang == 'en' %}
+                <p>The price of the product will be adjusted according to the market price.</p>
+                <p>The products will be randomly assigned to the total balance of the user's account.</p>
+                <p>The higher the total balance of the user's account, the higher the amount of the products will be, thus increasing revenue.</p>
+                <p>For users who are worried that the product is too expensive to buy, please don't deposit too much money when you start optimization.</p>
+                {% else %}
+                <p>Məhsulun qiyməti bazar qiymətinə uyğun tənzimlənəcək.</p>
+                <p>Məhsullar istifadəçinin ümumi hesab balansına əsasən təsadüfi şəkildə təyin ediləcək.</p>
+                <p>İstifadəçinin ümumi hesab balansı nə qədər yüksək olarsa, məhsulların məbləği və gəlir də bir o qədər yüksək olar.</p>
+                <p>Məhsulun çox baha olacağından narahat olan istifadəçilər optimallaşdırmaya başlayarkən həddindən artıq pul yatırmamalıdırlar.</p>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="bg-white rounded-xl border border-gray-100 overflow-hidden shadow-sm">
+            <button onclick="toggleFaq(3)" class="w-full p-4 text-left flex justify-between items-center">
+                <span class="text-sm font-bold text-slate-700">{% if lang == 'en' %}Withdrawal Hours{% else %}Çıxarış saatları{% endif %}</span>
+                <svg id="icon-3" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-orange-500 transition-transform"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div id="ans-3" class="hidden px-4 pb-4 text-xs text-slate-500 leading-relaxed border-t border-gray-50 pt-3">
+                {% if lang == 'en' %}
+                <p>Withdrawal service is available from 08:30 a.m. to 09:00 p.m. daily.</p>
+                <p class="mt-2 text-slate-400">Please ensure your bank information is correctly linked before requesting a withdrawal.</p>
+                {% else %}
+                <p>Çıxarış xidməti hər gün saat 08:30-dan 21:00-dək mövcuddur.</p>
+                <p class="mt-2 text-slate-400">Çıxarış sorğusu verməzdən əvvəl bank məlumatlarınızın düzgün qoşulduğuna əmin olun.</p>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="bg-white rounded-xl border border-gray-100 overflow-hidden shadow-sm">
+            <button onclick="toggleFaq(4)" class="w-full p-4 text-left flex justify-between items-center">
+                <span class="text-sm font-bold text-slate-700">{% if lang == 'en' %}Is my data secure?{% else %}Məlumatlarım təhlükəsizdirmi?{% endif %}</span>
+                <svg id="icon-4" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-orange-500 transition-transform"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div id="ans-4" class="hidden px-4 pb-4 text-xs text-slate-500 leading-relaxed border-t border-gray-50 pt-3">
+                {% if lang == 'en' %}
+                Yes, we use bank-grade SSL encryption to ensure all transactions and personal data are fully protected.
+                {% else %}
+                Bəli, bütün əməliyyatların və şəxsi məlumatların tam qorunmasını təmin etmək üçün bank səviyyəli SSL şifrələməsindən istifadə edirik.
+                {% endif %}
+            </div>
+        </div>
+
+    </div>
+
+    <!---<div class="p-4 mt-auto pb-24">
+        <div class="bg-slate-800 rounded-2xl p-6 text-center text-white">
+            <h3 class="text-sm font-bold uppercase tracking-widest mb-1">{% if lang == 'en' %}Still need help?{% else %}Hələ də köməyə ehtiyacınız var?{% endif %}</h3>
+            <p class="text-[10px] opacity-60 mb-4">{% if lang == 'en' %}Our team is available 24/7{% else %}Komandamız 24/7 xidmətinizdədir{% endif %}</p>
+            <a href="?tab=service" class="inline-block bg-orange-500 text-white font-black text-[11px] px-8 py-3 rounded-full uppercase shadow-lg shadow-orange-500/20">
+                {% if lang == 'en' %}Contact Support{% else %}Dəstək xidməti ilə əlaqə{% endif %}
+            </a>
+        </div>
+    </div>--->
+</div>
+
+<script>
+    function toggleFaq(id) {
+        const ans = document.getElementById(`ans-${id}`);
+        const icon = document.getElementById(`icon-${id}`);
+
+        if (ans.classList.contains('hidden')) {
+            ans.classList.remove('hidden');
+            icon.style.transform = 'rotate(180deg)';
+        } else {
+            ans.classList.add('hidden');
+            icon.style.transform = 'rotate(0deg)';
+        }
+    }
+</script>

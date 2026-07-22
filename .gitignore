@@ -1,0 +1,30 @@
+# Secrets and environment files
+.env
+.env.*
+!.env.example
+
+# Databases and private uploads
+*.sqlite3
+media/
+recharge_qrs/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+ubuy_env/
+
+# Django generated files
+staticfiles/
+*.log
+
+# Local Codex workspace files
+.agents/
+.codex/
+
+# Local placeholder file
+main
+
+# Previous misspelled ignore file
+.gittignore

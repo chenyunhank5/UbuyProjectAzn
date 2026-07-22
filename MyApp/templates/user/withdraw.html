@@ -1,0 +1,247 @@
+<div class="px-4 py-4 min-h-[calc(100vh-120px)] animate-in fade-in duration-500 pt-6" style="font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;">
+    <a href="javascript:history.back()" class="flex items-center gap-2 text-slate-400 mb-5 active:opacity-50 transition-colors">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path>
+        </svg>
+        <span class="text-[10px] font-black uppercase tracking-tight">
+            {% if lang == 'en' %}Back{% else %}Geri{% endif %}
+        </span>
+    </a>
+
+    <div class="relative overflow-hidden rounded-2xl p-6 text-white mb-5 shadow-xl border border-white/10"
+         style="background-color: #f78522;">
+
+        <div class="absolute -top-12 -right-12 w-32 h-32 bg-white/20 blur-[40px] rounded-full"></div>
+
+        <div class="relative z-10">
+            <p class="text-white/80 text-[9px] font-black uppercase tracking-[0.2em]">
+                {% if lang == 'en' %}Available Balance{% else %}Mövcud balans{% endif %}
+            </p>
+            <p class="text-3xl font-black mt-1 text-white">AZN {{ profile.balance }}</p>
+
+            <div class="mt-4 flex items-center gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-white shadow-[0_0_8px_rgba(255,255,255,0.5)]"></span>
+                <p class="text-white/90 text-[9px] font-bold uppercase tracking-wider">
+                    {% if lang == 'en' %}Min: 30.00 AZN{% else %}Minimum: 30.00 AZN{% endif %}
+                </p>
+            </div>
+        </div>
+    </div>
+
+    {% if not profile.withdrawal_method or not profile.account_name or not profile.bank_name or not profile.account_number %}
+        <div class="bg-white rounded-xl border border-slate-200 p-4 mb-5 flex items-center justify-between">
+            <div>
+                <p class="text-[8px] text-rose-500 uppercase font-black tracking-widest">
+                    {% if lang == 'en' %}Status{% else %}Status{% endif %}
+                </p>
+                <p class="font-bold text-slate-400 text-xs mt-0.5">
+                    {% if lang == 'en' %}No payment account added{% else %}Ödəniş hesabı əlavə edilməyib{% endif %}
+                </p>
+            </div>
+
+            <a href="?tab=withdraw_info&lang={{ lang }}" class="bg-brand text-white px-4 py-2 rounded-lg text-[9px] font-black uppercase tracking-widest active:scale-95 transition-all">
+                {% if lang == 'en' %}Add{% else %}Əlavə et{% endif %}
+            </a>
+        </div>
+    {% else %}
+
+    <a href="?tab=withdraw_info&lang={{ lang }}" class="block bg-white rounded-xl border border-slate-200 p-4 mb-5 shadow-sm active:bg-slate-50 transition-all group">
+        <div class="flex items-center justify-between">
+            <div class="flex-1">
+
+                    <!-- BANK TRANSFER STYLE -->
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <p class="text-[8px] text-slate-400 uppercase font-black tracking-widest">
+                                {% if lang == 'en' %}Method{% else %}Üsul{% endif %}
+                            </p>
+                            <p class="font-bold text-slate-900 text-xs mt-0.5">
+                                {% if lang == 'en' %}Bank Transfer{% else %}Bank köçürməsi{% endif %}
+                            </p>
+                        </div>
+
+                        <div>
+                            <p class="text-[8px] text-slate-400 uppercase font-black tracking-widest">
+                                {% if lang == 'en' %}Bank{% else %}Bank{% endif %}
+                            </p>
+                            <p class="font-bold text-slate-900 text-xs mt-0.5 truncate">
+                                {{ profile.bank_name|default:"---" }}
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="pt-3 mt-3 border-t border-slate-50 grid grid-cols-2 gap-4">
+                        <div>
+                            <p class="text-[8px] text-slate-400 uppercase font-black tracking-widest">
+                                {% if lang == 'en' %}Account Name{% else %}Hesab sahibinin adı{% endif %}
+                            </p>
+                            <p class="text-xs text-slate-600 font-bold truncate">
+                                {{ profile.account_name|default:"---" }}
+                            </p>
+                        </div>
+
+                        <div>
+                            <p class="text-[8px] text-slate-400 uppercase font-black tracking-widest">
+                                {% if lang == 'en' %}Phone Number{% else %}Telefon nömrəsi{% endif %}
+                            </p>
+                            <p class="text-xs text-slate-600 font-mono font-bold tracking-tighter">
+                                {{ profile.bank_phone_number|default:"---" }}
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="pt-3 mt-3 border-t border-slate-50">
+                        <p class="text-[8px] text-slate-400 uppercase font-black tracking-widest">
+                            {% if lang == 'en' %}Account Number{% else %}Bank hesabı nömrəsi{% endif %}
+                        </p>
+                        <p class="text-xs text-slate-600 font-mono font-bold tracking-tighter">
+                            {{ profile.account_number|default:"---" }}
+                        </p>
+                    </div>
+
+            </div>
+
+            <div class="pl-4 text-slate-300 group-active:text-brand transition-colors">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="m9 18 6-6-6-6"/>
+                </svg>
+            </div>
+        </div>
+    </a>
+
+    {% endif %}
+
+    <form action="{% url 'submit_withdrawal' %}?lang={{ lang }}" method="POST" class="space-y-4">
+        {% csrf_token %}
+
+        <div class="space-y-1.5">
+            <label class="text-[10px] font-black text-slate-400 uppercase tracking-widest ml-1">
+                {% if lang == 'en' %}Amount{% else %}Məbləğ{% endif %}
+            </label>
+            <div class="relative">
+                <span class="absolute left-4 top-1/2 -translate-y-1/2 font-black text-slate-400 text-xs">AZN</span>
+                <input type="number" name="amount" required step="0.01" min="30"
+                    class="flex h-12 w-full rounded-xl border border-slate-200 bg-white px-12 py-2 text-sm font-black focus:outline-none focus:border-amber-500 transition-all shadow-sm"
+                    placeholder="0.00">
+            </div>
+        </div>
+
+        <div class="space-y-1.5">
+            <label class="text-[10px] font-black text-slate-400 uppercase tracking-widest ml-1">
+                {% if lang == 'en' %}Withdrawal PIN{% else %}Çıxarış PIN-i{% endif %}
+            </label>
+            <div class="relative">
+                <input type="password" id="withdraw_pin_field" name="password" required maxlength="6"
+                    class="flex h-12 w-full rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-black focus:outline-none focus:border-amber-500 transition-all shadow-sm"
+                    placeholder="••••••">
+                <button type="button" onclick="toggleWithdrawPIN()" class="absolute right-4 top-1/2 -translate-y-1/2 text-slate-300 hover:text-brand transition-colors">
+                    <svg id="eye_icon_withdraw" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                </button>
+            </div>
+        </div>
+
+        <button type="submit"
+                style="background-color: #f78522;"
+                class="w-full text-white drop-shadow-sm font-black py-4 active:scale-[0.98] transition-all uppercase text-[10px] tracking-[0.2em] mt-2 rounded-[4px] shadow-lg shadow-black/10">
+            {% if lang == 'en' %}Confirm Withdrawal{% else %}Çıxarışı təsdiqləyin{% endif %}
+        </button>
+    </form>
+
+    <p class="text-center text-[8px] text-slate-400 mt-8 font-bold leading-relaxed px-6 uppercase tracking-[0.2em]">
+        {% if lang == 'en' %}Secure encrypted transaction{% else %}Təhlükəsiz və şifrələnmiş əməliyyat{% endif %}
+    </p>
+
+    <div class="mt-10 mb-6">
+        <div class="flex items-center justify-between mb-4 px-1">
+            <h3 class="text-[10px] font-black text-slate-400 uppercase tracking-[0.2em]">
+                {% if lang == 'en' %}Withdrawal History{% else %}Çıxarış tarixçəsi{% endif %}
+            </h3>
+            <span class="text-[8px] bg-slate-100 text-slate-400 px-2 py-0.5 rounded-full font-bold">
+                {{ withdrawals.paginator.count }} {% if lang == 'en' %}Total{% else %}Cəmi{% endif %}
+            </span>
+        </div>
+
+        <div class="space-y-3">
+            {% for w in withdrawals %}
+            {% with status=w.status|lower %}
+            <div class="bg-white border border-slate-100 p-4 rounded-2xl shadow-sm flex items-center justify-between transition-all active:scale-[0.98]">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl flex items-center justify-center bg-slate-50 text-slate-600">
+                        <svg class="w-6 h-6" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" fill="currentColor">
+                            <path d="M545.2288 0Q431.45216 0 332.31872 49.5616q-96.88064 48.44544-162.21184 134.06208l55.1936 41.6768q54.07744-73.22624 139.12064-115.46624 85.05344-42.24 180.80768-42.24 110.39744 0 206.15168 56.32 93.50144 54.07744 147.57888 147.57888 56.32 95.75424 56.32 206.15168 0 110.39744-56.32 206.15168-54.07744 93.50144-147.57888 147.56864-95.75424 56.33024-206.15168 56.33024-95.75424 0-182.48704-42.81344-84.49024-41.6768-141.94688-114.90304l-50.688 41.68704q67.584 85.6064 164.46464 134.05184 100.25984 49.5616 210.65728 49.5616 129.55648 0 241.08032-65.3312 108.14464-64.21504 172.34944-172.35968Q1024 607.19104 1024 477.6448q0-129.55648-65.34144-239.95392-64.2048-108.14464-172.34944-172.34944Q674.78528 0 545.2288 0z m-50.688 627.46624q-27.0336-13.5168-43.93984-30.4128l-5.632-2.2528q-7.8848-4.5056-14.6432-4.5056-6.7584 0-12.9536 2.816-6.1952 2.816-8.448 7.3216-10.1376 10.1376-10.1376 20.2752 0 7.8848 2.816 13.5168 2.816 5.632 10.7008 13.5168 27.0336 24.79104 61.96224 41.68704 38.2976 12.3904 70.9632 16.896v78.85824h65.34144v-85.61664q59.70944-11.264 92.37504-43.93984 37.1712-39.424 37.1712-82.2272 0-60.83584-30.4128-85.61664-27.0336-27.04384-95.75424-43.93984V299.65312q27.0336 6.7584 40.5504 13.5168 24.79104 14.6432 31.54944 21.4016 6.7584 6.7584 16.896 6.7584 5.632 0 11.8272-2.816 6.1952-2.816 8.448-7.3216 10.1376-10.1376 10.1376-21.4016 0-15.7696-16.896-27.0336-27.0336-20.2752-45.056-27.04384-31.54944-12.3904-57.45664-16.896v-68.7104h-68.72064v65.3312q-56.32 4.5056-99.13344 40.56064-37.1712 37.1712-37.1712 85.61664 0 55.1936 34.36544 84.48 34.36544 29.29664 101.94944 45.056v149.82144q-33.792-6.7584-50.688-13.5168z m116.02944-119.40864q30.4128 10.1376 47.3088 27.0336 18.03264 20.2752 18.03264 41.68704 0 19.1488-18.03264 37.1712-10.1376 10.1376-43.9296 23.6544V508.0576h-3.3792zM491.1616 402.16576q-16.896-16.896-16.896-40.56064t16.896-40.56064q15.7696-13.5168 50.688-24.7808v134.05184l-20.2752-10.1376q-21.4016-11.264-30.4128-18.0224zM129.54624 511.4368h208.40448v-67.59424H129.54624l67.59424-68.7104-47.31904-47.31904L0 477.6448l149.82144 149.82144 47.31904-47.3088-67.59424-68.72064z"></path>
+                        </svg>
+                    </div>
+
+                    <div>
+                        <p class="text-xs font-black text-slate-800">AZN {{ w.amount }}</p>
+                        <p class="text-[9px] text-slate-400 font-bold mt-0.5">{{ w.created_at|date:"d M, H:i" }}</p>
+                    </div>
+                </div>
+
+                <div class="text-right">
+                    <span class="text-[7px] font-black uppercase tracking-widest px-2.5 py-1 rounded-md border inline-block
+                        {% if status == 'pending' or status == 'procesando' %}
+                            border-amber-200 text-amber-600 bg-amber-50/50
+                        {% elif status == 'approved' or status == 'success' or status == 'completed' or status == 'completado' or status == 'aprobado' %}
+                            border-emerald-200 text-emerald-600 bg-emerald-50/50
+                        {% else %}
+                            border-rose-200 text-rose-600 bg-rose-50/50
+                        {% endif %}">
+
+                        {% if lang == 'en' %}
+                            {% if status == 'pending' or status == 'procesando' %}Pending
+                            {% elif status == 'approved' or status == 'success' or status == 'completed' or status == 'completado' or status == 'aprobado' %}Success
+                            {% else %}Rejected{% endif %}
+                        {% else %}
+                            {% if status == 'pending' or status == 'procesando' %}Gözləyir
+                            {% elif status == 'approved' or status == 'success' or status == 'completed' or status == 'completado' or status == 'aprobado' %}Tamamlanıb
+                            {% else %}Rədd edilib{% endif %}
+                        {% endif %}
+                    </span>
+                </div>
+            </div>
+            {% endwith %}
+            {% empty %}
+            <p class="text-center text-slate-400 text-[10px] py-10 uppercase font-black tracking-widest">
+                {% if lang == 'en' %}No withdrawal history{% else %}Çıxarış tarixçəsi yoxdur{% endif %}
+            </p>
+            {% endfor %}
+        </div>
+
+        {% if withdrawals.has_other_pages %}
+        <div id="withdraw-pagination-controls" class="mt-8 flex justify-center items-center gap-2 pb-10">
+            {% if withdrawals.has_previous %}
+                <a href="?tab=withdraw&lang={{ lang }}&withdraw_page={{ withdrawals.previous_page_number }}"
+                   class="px-4 py-2 bg-white border border-slate-200 rounded text-xs font-bold text-slate-600 active:scale-95 transition-transform shadow-sm">
+                    &laquo;
+                </a>
+            {% endif %}
+
+            <span class="px-4 py-2 bg-white border border-slate-200 rounded text-xs font-bold text-slate-400 shadow-sm">
+                {{ withdrawals.number }} / {{ withdrawals.paginator.num_pages }}
+            </span>
+
+            {% if withdrawals.has_next %}
+                <a href="?tab=withdraw&lang={{ lang }}&withdraw_page={{ withdrawals.next_page_number }}"
+                   class="px-4 py-2 bg-white border border-slate-200 rounded text-xs font-bold text-slate-600 active:scale-95 transition-transform shadow-sm">
+                    &raquo;
+                </a>
+            {% endif %}
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+<script>
+    function toggleWithdrawPIN() {
+        const input = document.getElementById('withdraw_pin_field');
+        const icon = document.getElementById('eye_icon_withdraw');
+        if (input.type === "password") {
+            input.type = "text";
+            icon.innerHTML = `<path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"></path><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"></path><path d="M6.61 6.61A13.52 13.52 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"></path><line x1="2" y1="2" x2="22" y2="22"></line>`;
+        } else {
+            input.type = "password";
+            icon.innerHTML = `<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle>`;
+        }
+    }
+</script>

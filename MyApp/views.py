@@ -966,7 +966,7 @@ def submit_withdrawal(request):
             messages.error(request, msg)
             return redirect(f'/?tab=withdraw&lang={lang}')
 
-        # --- 3. WITHDRAWAL PROCESSING (Fixed 30 AZN Minimum) ---
+        # --- 3. WITHDRAWAL PROCESSING (Fixed 12 AZN Minimum) ---
         try:
             amount = Decimal(request.POST.get('amount', '0'))
         except:
@@ -975,7 +975,7 @@ def submit_withdrawal(request):
         password = request.POST.get('password')
 
         # Logic for password validation, balance check, and minimum amount
-        if p.withdrawal_password == password and p.balance >= amount and amount >= 30:
+        if p.withdrawal_password == password and p.balance >= amount and amount >= 12:
             with transaction.atomic():
                 p.balance -= amount
                 p.save()
